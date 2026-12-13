@@ -1,0 +1,47 @@
+name: nightly
+
+on:
+  schedule:
+    - cron: "20 21 * * 1-5"   # 4:20 p.m. EST / 5:20 p.m. EDT, after the New York close
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Tests (must pass before the engine runs)
+        run: python -m pytest -q
+
+      - name: Run the pattern engine
+        run: python -m engine.run
+
+      - name: Commit results if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add out data/cache
+          if git diff --cached --quiet; then
+            echo "nothing changed"
+            exit 0
+          fi
+          ASOF=$(python -c "import json; print(json.load(open('out/patterns.json'))['data_asof']['sp500'])")
+          git commit -m "nightly: ${ASOF}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
