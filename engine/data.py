@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import time
 import urllib.request
 from pathlib import Path
@@ -27,8 +28,12 @@ FRED_REQUESTED = [
 FRED_SUPPLEMENTARY = ["WTISPLC", "BAA10Y"]
 FRED_IDS = FRED_REQUESTED + FRED_SUPPLEMENTARY
 
+# Stooq serves a JavaScript bot challenge instead of CSV, so it is off by default. Code kept; set ENABLE_STOOQ=1 to try it first.
+ENABLE_STOOQ = os.environ.get("ENABLE_STOOQ", "0") == "1"
+
 STOOQ_URL = "https://stooq.com/q/d/l/?s=^spx&i=d"
 YAHOO_URL = "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=-631152000&period2={p2}&interval=1d"
+YAHOO_VIX_URL = "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?period1=-631152000&period2={p2}&interval=1d"
 FRED_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={id}"
 
 
@@ -70,12 +75,12 @@ def parse_stooq(text: str) -> pd.Series:
     return s.sort_index().round(2)
 
 
-def parse_yahoo(text: str) -> pd.Series:
+def parse_yahoo(text: str, name: str = "sp500") -> pd.Series:
     res = json.loads(text)["chart"]["result"][0]
     off = res.get("meta", {}).get("gmtoffset", 0) or 0
     ts = pd.to_datetime([t + off for t in res["timestamp"]], unit="s").normalize()
     close = res["indicators"]["quote"][0]["close"]
-    s = pd.Series(close, index=ts, dtype="float64", name="sp500").dropna()
+    s = pd.Series(close, index=ts, dtype="float64", name=name).dropna()
     s = s[~s.index.duplicated(keep="last")]
     if len(s) < 100:
         raise ValueError("Yahoo returned too few rows")
@@ -111,22 +116,56 @@ def load_sp500(fetch, cache_dir: Path, now_ts: float | None = None):
     """Stooq first, then Yahoo (long history), then FRED SP500 (about 10 years, appended onto the cache)."""
     p2 = int((now_ts or time.time()) + 86400 * 2)
     attempts = [
-        ("stooq", STOOQ_URL, parse_stooq),
         ("yahoo", YAHOO_URL.format(p2=p2), parse_yahoo),
         ("fred-SP500", FRED_URL.format(id="SP500"), lambda t: parse_fred(t, "SP500")),
     ]
+    if ENABLE_STOOQ:
+        attempts.insert(0, ("stooq", STOOQ_URL, parse_stooq))
     errors = []
     for label, url, parser in attempts:
         try:
             s = parser(fetch(url))
             merged = merge_cache("sp500", s, cache_dir)
-            note = f"ok via {label}" + (f" (failed first: {'; '.join(errors)})" if errors else "")
+            note = f"{label} through {merged.index[-1]:%Y-%m-%d}" + (f" (failed first: {'; '.join(errors)})" if errors else "")
             return merged, {"ok": True, "reason": None, "detail": note, "source": label}
         except Exception as e:  # noqa: BLE001
             errors.append(f"{label}: {str(e)[:160]}")
     cached = read_cache("sp500", cache_dir)
     return cached, {"ok": False, "reason": "all S&P 500 sources failed: " + "; ".join(errors),
                     "detail": "using cache", "source": None}
+
+
+def combine_vix(yahoo, fred, prefer_yahoo: bool):
+    """One VIX series: the preferred source wins where both have a date, the other fills the rest."""
+    if yahoo is None:
+        return fred
+    if fred is None:
+        return yahoo
+    return (yahoo.combine_first(fred) if prefer_yahoo else fred.combine_first(yahoo)).rename("vix")
+
+
+def load_vix(fetch, cache_dir: Path, fred, fred_ok: bool, fred_reason, now_ts: float | None = None):
+    """VIX from Yahoo ^VIX first (FRED VIXCLS lags a day); VIXCLS is the fallback. Records the source and date used."""
+    p2 = int((now_ts or time.time()) + 86400 * 2)
+    yerr = None
+    try:
+        y = parse_yahoo(fetch(YAHOO_VIX_URL.format(p2=p2)), "vix")
+        merge_cache("vix_yahoo", y, cache_dir)
+        yahoo_ok = True
+    except Exception as e:  # noqa: BLE001
+        yahoo_ok, yerr = False, str(e)[:160]
+    ycache = read_cache("vix_yahoo", cache_dir)
+    if yahoo_ok:
+        s = combine_vix(ycache, fred, True)
+        return s, {"ok": True, "reason": None, "source": "yahoo",
+                   "detail": f"Yahoo ^VIX through {ycache.index[-1]:%Y-%m-%d}"
+                             + (f"; FRED VIXCLS through {fred.index[-1]:%Y-%m-%d}" if fred is not None else "; FRED VIXCLS unavailable")}
+    s = combine_vix(ycache, fred, False)
+    if fred_ok and fred is not None:
+        return s, {"ok": True, "reason": None, "source": "fred",
+                   "detail": f"fallback FRED VIXCLS through {fred.index[-1]:%Y-%m-%d} (Yahoo ^VIX failed: {yerr})"}
+    return s, {"ok": False, "source": None, "detail": "using cache",
+               "reason": f"VIX unavailable: Yahoo ^VIX: {yerr}; FRED VIXCLS: {fred_reason}"}
 
 
 def load_fred(sid: str, fetch, cache_dir: Path):
@@ -158,6 +197,10 @@ def load_all(cache_dir: Path, fetch=http_get, now_ts: float | None = None):
         if s is not None:
             data[sid] = s
         status[sid] = st
+    v, vst = load_vix(fetch, cache_dir, data.get("VIXCLS"), status["VIXCLS"]["ok"], status["VIXCLS"]["reason"], now_ts)
+    if v is not None:
+        data["vix"] = v
+    status["vix"] = vst
     if "DFEDTARU" in data and "DFEDTAR" in data:
         data["fedtarget"] = stitch_fed_target(data["DFEDTARU"], data["DFEDTAR"])
     status["fedtarget"] = {
@@ -175,6 +218,11 @@ def load_cache_only(cache_dir: Path):
         if s is not None:
             data[name] = s
         status[name] = {"ok": s is not None, "reason": None if s is not None else "no cache", "detail": "cache only"}
+    v = combine_vix(read_cache("vix_yahoo", cache_dir), data.get("VIXCLS"), True)
+    if v is not None:
+        data["vix"] = v
+    status["vix"] = {"ok": v is not None, "reason": None if v is not None else "no cache", "source": "cache",
+                     "detail": f"cache only, through {v.index[-1]:%Y-%m-%d}" if v is not None else "no cache"}
     if "DFEDTARU" in data and "DFEDTAR" in data:
         data["fedtarget"] = stitch_fed_target(data["DFEDTARU"], data["DFEDTAR"])
     status["fedtarget"] = {"ok": "fedtarget" in data, "reason": None, "detail": "stitched"}

@@ -14,7 +14,8 @@ PLANTED = [
     ("2005-06-30", 300),                        # new record
     ("2005-09-30", 285),                        # D: -5% dip (not an episode)
     ("2006-01-31", 310),                        # new record
-    ("2006-06-30", 272.8),                      # today: -12.0% from 310
+    ("2006-05-31", 272.0),                      # E: dips -12.26% from 310 (deepest point of today's episode)
+    ("2006-06-30", 282.0),                      # today: bounced to -9.03% from 310
 ]
 LOWS_15 = ["2001-06-29", "2003-01-31"]
 
@@ -40,6 +41,7 @@ def synthetic_world(seed=3) -> dict:
     bd = pd.bdate_range("1990-01-02", "2026-12-10")
     walk = lambda n, s, lo=0.2, hi=None, sd=0.05: pd.Series(np.clip(np.cumsum(rng.normal(0, sd, n)) + s, lo, hi), index=None)  # noqa: E731
     d["VIXCLS"] = pd.Series(np.clip(20 + np.cumsum(rng.normal(0, 1.2, len(bd))) * 0.3 + rng.normal(0, 3, len(bd)), 9, 80), index=bd).round(2)
+    d["vix"] = d["VIXCLS"]
     for name, start, base, sd, lo in [("DGS10", "1962-01-02", 5, 0.05, 0.5), ("DGS2", "1976-06-01", 5, 0.05, 0.1),
                                       ("BAMLH0A0HYM2", "2023-12-12", 3.5, 0.05, 2.0), ("BAA10Y", "1986-01-02", 2.0, 0.04, 0.8),
                                       ("DCOILBRENTEU", "1987-05-20", 40, 1.0, 8), ("DCOILWTICO", "1986-01-02", 40, 1.0, 8)]:
@@ -70,3 +72,10 @@ def synthetic_world(seed=3) -> dict:
 
 def csv_for(sid: str, s: pd.Series) -> str:
     return f"observation_date,{sid}\n" + "".join(f"{d:%Y-%m-%d},{v}\n" for d, v in s.items())
+
+
+def yahoo_json(s: pd.Series) -> str:
+    import json
+    ts = [int(pd.Timestamp(d).timestamp()) + 14 * 3600 + 1800 for d in s.index]
+    return json.dumps({"chart": {"result": [{"meta": {"gmtoffset": -18000}, "timestamp": ts,
+                                              "indicators": {"quote": [{"close": [float(v) for v in s.to_numpy()]}]}}]}})

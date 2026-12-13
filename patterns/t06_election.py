@@ -77,9 +77,10 @@ def compute(D, elapsed=None):
                    f"returned {fmt_stats(s252)}.")
     method = ("Start = the last S&P close before each midterm election day (Tuesday after the first Monday in November; 1950-2022). "
               "Forward 252-trading-day price return from that close; also the return over the same number of trading days that the current "
-              "cycle has run. Midterm-year low = the lowest close of that calendar year, found with hindsight (it is only known at year-end, "
+              "cycle has run. HINDSIGHT FLAG: midterm-year low = the lowest close of that calendar year, found with hindsight (it is only known at year-end, "
               "so that column is flagged low_is_hindsight and cannot be traded in real time). The current cycle starts at the last close before "
               "the most recent election day.")
     return block(ID, TITLE, today, summary, s252, cases, method, ["S&P 500 daily close (price index)", "US election calendar rule"],
+                 hindsight_note="midterm-year lows (and the returns measured from them) are only known at year end; they cannot be identified in real time.",
                  stats_by_horizon={"252d_from_election_eve": s252, "252d_from_midterm_year_low_hindsight": slow,
                                    "same_elapsed_days_as_current_cycle": sel})

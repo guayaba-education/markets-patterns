@@ -5,7 +5,7 @@ from engine.common import asof_value, block, clean, iso, pct_rank
 
 ID = "T12"
 TITLE = "Macro snapshot"
-NEEDS = ["DGS10", "DGS2", "VIXCLS", "BAMLH0A0HYM2", "DFEDTARU", "DFEDTAR", "DCOILBRENTEU", "DCOILWTICO", "MORTGAGE30US",
+NEEDS = ["DGS10", "DGS2", "vix", "BAMLH0A0HYM2", "DFEDTARU", "DFEDTAR", "DCOILBRENTEU", "DCOILWTICO", "MORTGAGE30US",
          "CSUSHPINSA", "CPIAUCSL", "UNRATE", "PAYEMS", "ICSA", "HOUST", "MSACSR", "WTISPLC", "BAA10Y"]
 PARTIAL_OK = True  # a failed series keeps its cached value and is flagged stale; the rest still refreshes
 SERIES = NEEDS
@@ -25,9 +25,13 @@ def compute(D):
     stale = D.get("_stale", {})
     series = {}
     for sid in SERIES:
-        if sid in D and len(D[sid].dropna()):
-            series[sid] = snap(D[sid])
-            series[sid]["stale_reason"] = stale.get(sid)
+        key = "vix" if sid == "vix" else sid
+        if key in D and len(D[key].dropna()):
+            name = "VIXCLS" if sid == "vix" else sid  # the dashboard keeps the FRED id; the value comes from Yahoo ^VIX when available
+            series[name] = snap(D[key])
+            series[name]["stale_reason"] = stale.get(key)
+            if sid == "vix":
+                series[name]["source_detail"] = D.get("_sources", {}).get("vix")
     derived = {}
     if "DGS10" in D and "DGS2" in D:
         sp = (D["DGS10"] - D["DGS2"]).dropna()

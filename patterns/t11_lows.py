@@ -50,7 +50,8 @@ def compute(D):
     method = ("Record closes split history into episodes. An episode whose lowest close was 15% or more below its starting record close contributes "
               "that lowest-close date as a major low. Months between consecutive lows use calendar days / 30.44. A low in the still-open current "
               "episode is marked provisional and is excluded from spacing. 'stats' describe the spacing in months (best = longest, worst = shortest; "
-              "no hit rate). 'within_33_49_months' is the share of gaps within 41 +/- 8 months. Lows are defined with hindsight (the low is only "
+              "no hit rate). 'within_33_49_months' is the share of gaps within 41 +/- 8 months. HINDSIGHT FLAG: lows are defined with hindsight (the low is only "
               "known after the index recovers), so this is a description of history, not a signal.")
     return block(ID, TITLE, today, summary, stats, cases, method, ["S&P 500 daily close (price index)"],
+                 hindsight_note="each low is only identifiable after the index recovers; this describes history and is not a signal.",
                  extra={"within_33_49_months": near, "gaps_months": gaps})

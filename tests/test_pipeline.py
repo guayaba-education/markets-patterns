@@ -7,7 +7,7 @@ import pytest
 
 from engine import data as datamod
 from engine import run
-from tests.synth import csv_for, synthetic_world
+from tests.synth import csv_for, synthetic_world, yahoo_json
 
 ROOT = Path(__file__).resolve().parent.parent
 NOW = datetime(2026, 12, 11, 21, 20, tzinfo=timezone.utc)
@@ -47,8 +47,12 @@ def validate(out):
     json.dumps(out, allow_nan=False)
 
 
-def make_fetch(world, fail=()):
+def make_fetch(world, fail=(), yahoo_vix=None, log=None):
     def fetch(url):
+        if log is not None:
+            log.append(url)
+        if "yahoo" in url and "%5EVIX" in url and yahoo_vix is not None:
+            return yahoo_json(yahoo_vix)
         if "fredgraph" in url:
             sid = url.split("id=")[1]
             if sid in fail:
@@ -135,3 +139,37 @@ def test_committed_output_schema():
     if not p.exists():
         pytest.skip("no committed output yet")
     validate(json.loads(p.read_text()))
+
+
+def test_vix_prefers_yahoo_and_records_source_and_date(tmp_path, world):
+    import pandas as pd
+    v = world["VIXCLS"]
+    newer = pd.concat([v.iloc[-150:], pd.Series([23.25], index=[v.index[-1] + pd.offsets.BDay(1)])])
+    urls = []
+    data, status = datamod.load_all(tmp_path / "cache", make_fetch(world, yahoo_vix=newer, log=urls))
+    assert status["vix"]["source"] == "yahoo" and data["vix"].iloc[-1] == 23.25
+    out = run.build(data, status, None, NOW, TODAY)
+    su = out["sources_used"]["vix"]
+    assert su["source"] == "yahoo" and su["data_asof"] == out["data_asof"]["vix"] > out["data_asof"]["VIXCLS"]
+    assert "Yahoo ^VIX through" in su["detail"]
+    t4 = next(b for b in out["blocks"] if b["id"] == "T4")
+    assert t4["today"]["vix"] == 23.25
+    assert not any("stooq" in u for u in urls)  # Stooq is off by default
+
+
+def test_vix_falls_back_to_fred_and_says_so(tmp_path, world):
+    data, status = datamod.load_all(tmp_path / "cache", make_fetch(world))
+    assert status["vix"]["source"] == "fred" and "fallback FRED VIXCLS" in status["vix"]["detail"]
+    out = run.build(data, status, None, NOW, TODAY)
+    assert out["sources_used"]["sp500"]["source"] == "fred-SP500"
+    assert "fallback" in out["sources_used"]["vix"]["detail"]
+
+
+def test_hindsight_flags_in_blocks_and_summary(tmp_path, world):
+    data, status = datamod.load_all(tmp_path / "cache", make_fetch(world))
+    out = run.build(data, status, None, NOW, TODAY)
+    by = {b["id"]: b for b in out["blocks"]}
+    for i in ("T6", "T11"):
+        assert "HINDSIGHT" in by[i]["method"] and by[i]["hindsight_note"]
+    md = run.summary_md(out)
+    assert md.count("HINDSIGHT FLAG") >= 3 and "Sources used" in md

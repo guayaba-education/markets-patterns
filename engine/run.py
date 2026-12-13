@@ -17,7 +17,7 @@ from engine.common import iso, sanitize
 from patterns import MODULES
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE_ORDER = ["sp500"] + datamod.FRED_IDS
+SOURCE_ORDER = ["sp500", "vix"] + datamod.FRED_IDS
 
 
 def _reason(names, status):
@@ -30,6 +30,7 @@ def build(data, status, prev=None, now=None, today_ny=None):
     prev_blocks = {b["id"]: b for b in (prev or {}).get("blocks", [])}
     stale, blocks = [], []
     D = dict(data)
+    D["_sources"] = {n: st["detail"] for n, st in status.items()}
     D["_stale"] = {n: st["reason"] for n, st in status.items() if not st["ok"] and st["reason"]}
     for mod in MODULES:
         failed = [n for n in mod.NEEDS if not status.get(n, {}).get("ok")]
@@ -80,6 +81,8 @@ def build(data, status, prev=None, now=None, today_ny=None):
         "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "data_asof": asof,
         "stale": stale,
+        "sources_used": {n: {"source": status[n].get("source"), "detail": status[n]["detail"], "data_asof": asof.get(n)}
+                         for n in ("sp500", "vix") if n in status},
         "source_log": {n: st["detail"] if st["ok"] else f"FAILED: {st['reason']}" for n, st in status.items() if n != "fedtarget"},
         "blocks": blocks,
     })
@@ -92,6 +95,11 @@ def summary_md(out):
         n = (b.get("stats") or {}).get("n")
         flag = " ⚠ stale" if b.get("stale") else ""
         lines.append(f"- **{b['id']} {b['title']}** (n={n}){flag}: {b['summary']}")
+        if b.get("hindsight_note"):
+            lines.append(f"  - HINDSIGHT FLAG: {b['hindsight_note']}")
+    su = out.get("sources_used") or {}
+    if su:
+        lines += ["", "Sources used: " + "; ".join(f"{k}: {v['detail']}" for k, v in su.items())]
     if out["stale"]:
         lines += ["", "## Stale / warnings", ""] + [f"- {s['block']}: {s['reason']}" for s in out["stale"]]
     return "\n".join(lines) + "\n"
