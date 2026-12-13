@@ -71,7 +71,7 @@ def compute(D, bounce=None):
     else:
         summary = (f"Today's bounce is {x_today*100:.1f}% off the current low; after {len(cases)} past 10-20% corrections bounced that much, "
                    f"the low was undercut within {PRIMARY} trading days {u['share']:.0%} of the time and retested or undercut "
-                   f"{r['share']:.0%}; median worst excursion {fmt_stats(by_h[str(PRIMARY)])}.")
+                   f"{r['share']:.0%}; the lowest close in the next {PRIMARY} days sat a median {by_h[str(PRIMARY)]['median']:+.1f}% from the low (negative = undercut).")
     method = ("The 'low' is the lowest close since the last record close. Past cases come from the same record-high episodes: on each date the "
               "depth of the lowest close so far must be between 10% and 20% (judged on that date, not with hindsight, so corrections that later "
               "became bear markets are not filtered out), and the close must be at least X% above that running low, where X is today's bounce "

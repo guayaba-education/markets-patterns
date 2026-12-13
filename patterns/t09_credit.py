@@ -48,7 +48,7 @@ def compute(D):
     }
     pb = by_h[f"baa10y_100bp_proxy_{PRIMARY}d"]
     summary = (f"High-yield spread is {hy.iloc[-1]:.2f} pp ({today['hy_oas']['percentile_in_available_history']:.0f}th percentile since "
-               f"{hy.index[0]:%b %Y}, only ~3 years available), {hy_ch.iloc[-1]:+.2f} pp over 63 days; after {len(hy_cases)} widenings of 150bp+ the S&P's "
+               f"{hy.index[0]:%b %Y}, only ~3 years available), {hy_ch.iloc[-1]:+.2f} pp over 63 days; after {len(hy_cases)} widening(s) of 150bp+ the S&P's "
                f"{PRIMARY}-day return was {fmt_stats(by_h[f'hy_150bp_{PRIMARY}d'])}. Long-history proxy (Baa-10y, 100bp+ widenings since 1986): "
                f"{fmt_stats(pb)}.")
     method = ("Spread = ICE BofA US High Yield OAS (BAMLH0A0HYM2), in percentage points. A case is a day when the spread is 150bp (1.5 pp) or more above its "
