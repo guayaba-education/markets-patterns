@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T20:42:30Z",
+ "generated_at": "2026-12-13T20:55:20Z",
  "data_asof": {
   "sp500": "2026-12-11",
   "vix": "2026-12-10",
@@ -32,17 +32,17 @@
  "sources_used": {
   "sp500": {
    "source": "fred-SP500",
-   "detail": "fred-SP500 through 2026-12-11 (failed first: yahoo: HTTPError: HTTP Error 429: Too Many Requests)",
+   "detail": "fred-SP500 through 2026-12-11 (failed first: yahoo: HTTPError: HTTP Error 429: Too Many Requests; yahoo-q2: HTTPError: HTTP Error 429: Too Many Requests)",
    "data_asof": "2026-12-11"
   },
   "vix": {
    "source": "fred",
-   "detail": "fallback FRED VIXCLS through 2026-12-10 (Yahoo ^VIX failed: HTTPError: HTTP Error 429: Too Many Requests)",
+   "detail": "fallback FRED VIXCLS through 2026-12-10 (Yahoo ^VIX failed: query2: HTTPError: HTTP Error 429: Too Many Requests)",
    "data_asof": "2026-12-10"
   }
  },
  "source_log": {
-  "sp500": "fred-SP500 through 2026-12-11 (failed first: yahoo: HTTPError: HTTP Error 429: Too Many Requests)",
+  "sp500": "fred-SP500 through 2026-12-11 (failed first: yahoo: HTTPError: HTTP Error 429: Too Many Requests; yahoo-q2: HTTPError: HTTP Error 429: Too Many Requests)",
   "VIXCLS": "ok via FRED",
   "DGS10": "ok via FRED",
   "DGS2": "ok via FRED",
@@ -61,7 +61,7 @@
   "MSACSR": "ok via FRED",
   "WTISPLC": "ok via FRED",
   "BAA10Y": "ok via FRED",
-  "vix": "fallback FRED VIXCLS through 2026-12-10 (Yahoo ^VIX failed: HTTPError: HTTP Error 429: Too Many Requests)"
+  "vix": "fallback FRED VIXCLS through 2026-12-10 (Yahoo ^VIX failed: query2: HTTPError: HTTP Error 429: Too Many Requests)"
  },
  "blocks": [
   {
@@ -2055,7 +2055,7 @@
     "history_starts": "1990-01-02",
     "max_vix_last_30_days": 35.89,
     "armed": false,
-    "data_source": "fallback FRED VIXCLS through 2026-12-10 (Yahoo ^VIX failed: HTTPError: HTTP Error 429: Too Many Requests)"
+    "data_source": "fallback FRED VIXCLS through 2026-12-10 (Yahoo ^VIX failed: query2: HTTPError: HTTP Error 429: Too Many Requests)"
    },
    "summary": "VIX closed at 26.2 (86th percentile since 1990); in 20 past spikes above 35 that fell below 25 within 30 trading days, the S&P's 63-day forward return was median +7.7% (mean +4.7%, hit rate 79%, n=19).",
    "stats": {
@@ -5025,7 +5025,7 @@
       "history_starts": "1990-01-02",
       "observations": 9336,
       "stale_reason": null,
-      "source_detail": "fallback FRED VIXCLS through 2026-12-10 (Yahoo ^VIX failed: HTTPError: HTTP Error 429: Too Many Requests)"
+      "source_detail": "fallback FRED VIXCLS through 2026-12-10 (Yahoo ^VIX failed: query2: HTTPError: HTTP Error 429: Too Many Requests)"
      },
      "BAMLH0A0HYM2": {
       "asof": "2026-12-10",

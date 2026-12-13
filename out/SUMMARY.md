@@ -1,6 +1,6 @@
 # Market pattern summary
 
-S&P 500 data as of **2026-12-11**; generated 2026-12-13T20:42:30Z. Numbers only: historical frequencies, never advice. Returns are S&P 500 price returns in percent.
+S&P 500 data as of **2026-12-11**; generated 2026-12-13T20:55:20Z. Numbers only: historical frequencies, never advice. Returns are S&P 500 price returns in percent.
 
 - **T1 Drawdown analogs: past declines that reached today's deepest drawdown** (n=21): The S&P is 9.6% below its record close; this decline already reached 11.6% (47 trading days since the high). From the date 21 past declines first reached 11.6%, the 63-day forward return was median +0.4% (mean +3.6%, hit rate 57%, n=21); 95% later closed at least 1% below that day's close and 52% became 20%+ bear markets.
   - HINDSIGHT FLAG: 'went_lower_1pct' and 'became_20pct_bear' describe what happened after each case date; they are not known on it.
@@ -18,7 +18,7 @@ S&P 500 data as of **2026-12-11**; generated 2026-12-13T20:42:30Z. Numbers only:
   - HINDSIGHT FLAG: each low is only identifiable after the index recovers; this describes history and is not a signal.
 - **T12 Macro snapshot** (n=18): 18 macro series refreshed: 10y-2y +0.15 pp, payrolls 3-month average +47k, unemployment 4, 30y mortgage 7.23, VIX 26.23, HY spread 3.76.
 
-Sources used: sp500: fred-SP500 through 2026-12-11 (failed first: yahoo: HTTPError: HTTP Error 429: Too Many Requests); vix: fallback FRED VIXCLS through 2026-12-10 (Yahoo ^VIX failed: HTTPError: HTTP Error 429: Too Many Requests)
+Sources used: sp500: fred-SP500 through 2026-12-11 (failed first: yahoo: HTTPError: HTTP Error 429: Too Many Requests; yahoo-q2: HTTPError: HTTP Error 429: Too Many Requests); vix: fallback FRED VIXCLS through 2026-12-10 (Yahoo ^VIX failed: query2: HTTPError: HTTP Error 429: Too Many Requests)
 
 ## Stale / warnings
 
