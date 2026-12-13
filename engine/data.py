@@ -48,7 +48,8 @@ def http_get(url: str, timeout: int = 45, retries: int = 4) -> str:
         except Exception as e:  # noqa: BLE001 - any failure is a failed download
             last = e
             if attempt < retries - 1:
-                time.sleep(2 * (attempt + 1))
+                # HTTP 429 (rate limit) needs a longer pause than a network blip
+                time.sleep((20 if "429" in str(e) else 2) * (attempt + 1))
     raise RuntimeError(f"{type(last).__name__}: {last}")
 
 
@@ -117,6 +118,7 @@ def load_sp500(fetch, cache_dir: Path, now_ts: float | None = None):
     p2 = int((now_ts or time.time()) + 86400 * 2)
     attempts = [
         ("yahoo", YAHOO_URL.format(p2=p2), parse_yahoo),
+        ("yahoo-q2", YAHOO_URL.format(p2=p2).replace("query1", "query2"), parse_yahoo),
         ("fred-SP500", FRED_URL.format(id="SP500"), lambda t: parse_fred(t, "SP500")),
     ]
     if ENABLE_STOOQ:
@@ -147,13 +149,16 @@ def combine_vix(yahoo, fred, prefer_yahoo: bool):
 def load_vix(fetch, cache_dir: Path, fred, fred_ok: bool, fred_reason, now_ts: float | None = None):
     """VIX from Yahoo ^VIX first (FRED VIXCLS lags a day); VIXCLS is the fallback. Records the source and date used."""
     p2 = int((now_ts or time.time()) + 86400 * 2)
-    yerr = None
-    try:
-        y = parse_yahoo(fetch(YAHOO_VIX_URL.format(p2=p2)), "vix")
-        merge_cache("vix_yahoo", y, cache_dir)
-        yahoo_ok = True
-    except Exception as e:  # noqa: BLE001
-        yahoo_ok, yerr = False, str(e)[:160]
+    yerr, yahoo_ok = None, False
+    for host in ("query1", "query2"):
+        try:
+            y = parse_yahoo(fetch(YAHOO_VIX_URL.format(p2=p2).replace("query1", host)), "vix")
+            merge_cache("vix_yahoo", y, cache_dir)
+            yahoo_ok = True
+            break
+        except Exception as e:  # noqa: BLE001
+            yerr = f"{host}: {str(e)[:140]}"
+        time.sleep(0 if fetch is not http_get else 3)
     ycache = read_cache("vix_yahoo", cache_dir)
     if yahoo_ok:
         s = combine_vix(ycache, fred, True)
