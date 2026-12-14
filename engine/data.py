@@ -91,6 +91,7 @@ def _cboe(text: str, col: str, name: str) -> pd.Series:
         raise ValueError(f"Cboe file has no {col} column: {list(df.columns)}")
     s = pd.Series(pd.to_numeric(df[col], errors="coerce").to_numpy(),
                   index=pd.to_datetime(df["DATE"], format="%m/%d/%Y"), name=name).dropna()
+    s = s[s.index.dayofweek < 5]  # Cboe's SPX file has a stray Sunday row (2026-12-06) duplicating Friday's close
     if len(s) < 100:
         raise ValueError("Cboe returned too few rows")
     return s.sort_index().round(2)

@@ -263,3 +263,9 @@ def test_nyse_holidays_2026():
     assert holidays(2026) == {date(2026, 1, 1), date(2026, 1, 19), date(2026, 2, 16), date(2026, 4, 3), date(2026, 5, 25),
                               date(2026, 6, 19), date(2026, 7, 3), date(2026, 9, 7), date(2026, 11, 26), date(2026, 12, 25)}
     assert is_trading_day(date(2026, 12, 14)) and not is_trading_day(date(2026, 12, 13)) and is_trading_day(date(2027, 12, 31))
+
+
+def test_cboe_weekend_rows_are_dropped():
+    text = cboe_spx_csv(synthetic_world()["sp500"].iloc[-300:]) + "12/06/2026,7297.070000\n"  # a Sunday
+    s = datamod.parse_cboe_spx(text)
+    assert pd.Timestamp("2026-12-06") not in s.index and (s.index.dayofweek < 5).all()
