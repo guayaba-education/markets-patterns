@@ -89,3 +89,23 @@ def cboe_vix_csv(s: pd.Series) -> str:
 
 def cboe_spx_csv(s: pd.Series) -> str:
     return "DATE,SPX\n" + "".join(f"{d:%m/%d/%Y},{v:.6f}\n" for d, v in s.items())
+
+
+# Banding test: today's episode (peak 320, low 280 = -12.5%, held 14 days) is the same as in PLANTED. Past episodes:
+#   P  first held low -35.0%  -> already a bear market when matched: outside the band
+#   Q  first held low -14.0%  -> inside the band (12.5 +/- 3.5 = 9.0..16.0, floored at 10)
+#   R  first held low -18.0%  -> outside the band
+#   S  only -10.8%            -> never reaches today's depth, so not an analog at all
+BANDED = [
+    ("2000-01-03", 100), ("2000-12-29", 200), ("2001-06-29", 130),   # P: -35%
+    ("2002-06-28", 210), ("2003-01-31", 180.6),                       # Q: -14.0%
+    ("2004-01-30", 230), ("2004-06-30", 188.6),                       # R: -18.0%
+    ("2005-06-30", 260), ("2005-09-30", 232.0),                       # S: -10.8%
+    ("2006-01-31", 320), ("2006-05-31", 280), ("2006-06-20", 290),   # today
+]
+
+
+def banded_series() -> pd.Series:
+    idx = pd.bdate_range(BANDED[0][0], BANDED[-1][0])
+    pos = [idx.get_loc(pd.Timestamp(d)) for d, _ in BANDED]
+    return pd.Series(np.interp(np.arange(len(idx)), pos, [v for _, v in BANDED]), index=idx, name="sp500")
