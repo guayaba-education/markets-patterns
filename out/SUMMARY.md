@@ -1,6 +1,6 @@
 # Market pattern summary
 
-S&P 500 data as of **2026-12-11**; generated 2026-12-14T02:10:32Z. Numbers only: historical frequencies, never advice. Returns are S&P 500 price returns in percent.
+S&P 500 data as of **2026-12-11**; generated 2026-12-14T02:14:16Z. Numbers only: historical frequencies, never advice. Returns are S&P 500 price returns in percent.
 
 - **T1 Drawdown analogs: past declines that reached today's depth and then held their low** (n=10): The S&P is 9.6% below its record close. This decline reached 11.6% (low 2026-11-20), and the low has held for 14 trading days with a 2.3% bounce. After 10 past declines whose first held low (held 14 days) was 10.0% to 15.1% deep, the 63-day forward return from that day was median +2.4% (mean +0.6%, hit rate 60%, n=10); 70% later closed 1%+ below the held low and 40% went on to a 20%+ decline after it; today's bounce is 2nd weakest of 11 (today included). Includes deeper first lows (21 analogs, deepest held low 34% below the record): 63-day median +2.6% (mean +3.5%, hit rate 71%, n=21); 57% later closed 1%+ below their low; 33% had a 20%+ decline after the held low (52% of the episodes reached 20%+, some already past it when matched). Before the bounce is known (from the first close each of 21 past declines reached 11.6%): 63-day median +0.4% (mean +3.6%, hit rate 57%, n=21); 95% later closed 1%+ below that day's close; 52% became 20%+ bears.
   - HINDSIGHT FLAG: 'later_closed_1pct_below_low' and 'became_20pct_after_low' describe what happened after each case date; they are not known on it.
@@ -18,7 +18,7 @@ S&P 500 data as of **2026-12-11**; generated 2026-12-14T02:10:32Z. Numbers only:
   - HINDSIGHT FLAG: each low is only identifiable after the index recovers; this describes history and is not a signal.
 - **T12 Macro snapshot** (n=18): 18 macro series refreshed: 10y-2y +0.15 pp, payrolls 3-month average +47k, unemployment 4, 30y mortgage 7.23, VIX 23.25, HY spread 3.76.
 
-Sources used: sp500: cache only; vix: cache only, through 2026-12-11
+Sources used: sp500: cboe (latest bar 2026-12-11); cboe through 2026-12-11; fred-SP500 through 2026-12-11; cboe matches FRED SP500 within 0.05 on the last 20 common days; vix: cboe (latest bar 2026-12-11); cboe through 2026-12-11; fred-VIXCLS through 2026-12-10
 
 ## Stale / warnings
 

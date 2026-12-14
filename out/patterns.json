@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T02:10:32Z",
+ "generated_at": "2026-12-14T02:14:16Z",
  "data_asof": {
   "sp500": "2026-12-11",
   "vix": "2026-12-11",
@@ -31,37 +31,37 @@
  ],
  "sources_used": {
   "sp500": {
-   "source": null,
-   "detail": "cache only",
+   "source": "cboe",
+   "detail": "cboe (latest bar 2026-12-11); cboe through 2026-12-11; fred-SP500 through 2026-12-11; cboe matches FRED SP500 within 0.05 on the last 20 common days",
    "data_asof": "2026-12-11"
   },
   "vix": {
-   "source": "cache",
-   "detail": "cache only, through 2026-12-11",
+   "source": "cboe",
+   "detail": "cboe (latest bar 2026-12-11); cboe through 2026-12-11; fred-VIXCLS through 2026-12-10",
    "data_asof": "2026-12-11"
   }
  },
  "source_log": {
-  "sp500": "cache only",
-  "VIXCLS": "cache only",
-  "DGS10": "cache only",
-  "DGS2": "cache only",
-  "BAMLH0A0HYM2": "cache only",
-  "DFEDTARU": "cache only",
-  "DFEDTAR": "cache only",
-  "DCOILBRENTEU": "cache only",
-  "DCOILWTICO": "cache only",
-  "MORTGAGE30US": "cache only",
-  "CSUSHPINSA": "cache only",
-  "CPIAUCSL": "cache only",
-  "UNRATE": "cache only",
-  "PAYEMS": "cache only",
-  "ICSA": "cache only",
-  "HOUST": "cache only",
-  "MSACSR": "cache only",
-  "WTISPLC": "cache only",
-  "BAA10Y": "cache only",
-  "vix": "cache only, through 2026-12-11"
+  "sp500": "cboe (latest bar 2026-12-11); cboe through 2026-12-11; fred-SP500 through 2026-12-11; cboe matches FRED SP500 within 0.05 on the last 20 common days",
+  "VIXCLS": "ok via FRED",
+  "DGS10": "ok via FRED",
+  "DGS2": "ok via FRED",
+  "BAMLH0A0HYM2": "ok via FRED",
+  "DFEDTARU": "ok via FRED",
+  "DFEDTAR": "ok via FRED",
+  "DCOILBRENTEU": "ok via FRED",
+  "DCOILWTICO": "ok via FRED",
+  "MORTGAGE30US": "ok via FRED",
+  "CSUSHPINSA": "ok via FRED",
+  "CPIAUCSL": "ok via FRED",
+  "UNRATE": "ok via FRED",
+  "PAYEMS": "ok via FRED",
+  "ICSA": "ok via FRED",
+  "HOUST": "ok via FRED",
+  "MSACSR": "ok via FRED",
+  "WTISPLC": "ok via FRED",
+  "BAA10Y": "ok via FRED",
+  "vix": "cboe (latest bar 2026-12-11); cboe through 2026-12-11; fred-VIXCLS through 2026-12-10"
  },
  "blocks": [
   {
@@ -3617,7 +3617,7 @@
     "history_starts": "1990-01-02",
     "max_vix_last_30_days": 35.89,
     "armed": false,
-    "data_source": "cache only, through 2026-12-11"
+    "data_source": "cboe (latest bar 2026-12-11); cboe through 2026-12-11; fred-VIXCLS through 2026-12-10"
    },
    "summary": "VIX closed at 23.2 (77th percentile since 1990); in 20 past spikes above 35 that fell below 25 within 30 trading days, the S&P's 63-day forward return was median +7.7% (mean +4.7%, hit rate 79%, n=19).",
    "stats": {
@@ -6617,7 +6617,7 @@
       "history_starts": "1990-01-02",
       "observations": 9337,
       "stale_reason": null,
-      "source_detail": "cache only, through 2026-12-11"
+      "source_detail": "cboe (latest bar 2026-12-11); cboe through 2026-12-11; fred-VIXCLS through 2026-12-10"
      },
      "BAMLH0A0HYM2": {
       "asof": "2026-12-10",
