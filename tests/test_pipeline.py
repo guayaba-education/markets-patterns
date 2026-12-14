@@ -1,5 +1,6 @@
 """Schema, stale handling and fallbacks, run through the real engine on synthetic data."""
 import json
+import pandas as pd
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -7,7 +8,7 @@ import pytest
 
 from engine import data as datamod
 from engine import run
-from tests.synth import csv_for, synthetic_world, yahoo_json
+from tests.synth import cboe_spx_csv, cboe_vix_csv, csv_for, synthetic_world, yahoo_json
 
 ROOT = Path(__file__).resolve().parent.parent
 NOW = datetime(2026, 12, 11, 21, 20, tzinfo=timezone.utc)
@@ -47,10 +48,16 @@ def validate(out):
     json.dumps(out, allow_nan=False)
 
 
-def make_fetch(world, fail=(), yahoo_vix=None, log=None):
+def make_fetch(world, fail=(), yahoo_vix=None, log=None, cboe_vix=None, cboe_spx=None, fred_sp500=None):
     def fetch(url):
         if log is not None:
             log.append(url)
+        if "cboe.com" in url:
+            if "VIX_History" in url and cboe_vix is not None:
+                return cboe_vix_csv(cboe_vix)
+            if "SPX_History" in url and cboe_spx is not None:
+                return cboe_spx_csv(cboe_spx)
+            raise RuntimeError("blocked")
         if "yahoo" in url and "%5EVIX" in url and yahoo_vix is not None:
             return yahoo_json(yahoo_vix)
         if "fredgraph" in url:
@@ -58,9 +65,9 @@ def make_fetch(world, fail=(), yahoo_vix=None, log=None):
             if sid in fail:
                 raise RuntimeError("simulated outage")
             if sid == "SP500":
-                return csv_for("SP500", world["sp500"].iloc[-2500:])
+                return csv_for("SP500", (fred_sp500 if fred_sp500 is not None else world["sp500"]).iloc[-2500:])
             return csv_for(sid, world[sid])
-        raise RuntimeError("blocked")  # Stooq and Yahoo are down in these tests -> FRED SP500 fallback
+        raise RuntimeError("blocked")  # Stooq and Yahoo are not used by default
     return fetch
 
 
@@ -141,28 +148,60 @@ def test_committed_output_schema():
     validate(json.loads(p.read_text()))
 
 
-def test_vix_prefers_yahoo_and_records_source_and_date(tmp_path, world):
-    import pandas as pd
+def _extend(s, value, n=1):
+    idx = pd.bdate_range(s.index[-1] + pd.offsets.BDay(1), periods=n)
+    return pd.concat([s, pd.Series(value, index=idx)])
+
+
+def test_cboe_gives_same_day_sp500_and_vix(tmp_path, world):
     v = world["VIXCLS"]
-    newer = pd.concat([v.iloc[-150:], pd.Series([23.25], index=[v.index[-1] + pd.offsets.BDay(1)])])
+    vix_new = _extend(v, 23.25)                                        # Cboe has the Dec 11 VIX close, FRED does not
+    sp_new = _extend(world["sp500"].iloc[:-1], float(world["sp500"].iloc[-1]))  # same bar in Cboe's SPX file
     urls = []
-    data, status = datamod.load_all(tmp_path / "cache", make_fetch(world, yahoo_vix=newer, log=urls))
-    assert status["vix"]["source"] == "yahoo" and data["vix"].iloc[-1] == 23.25
+    data, status = datamod.load_all(tmp_path / "cache", make_fetch(world, cboe_vix=vix_new, cboe_spx=sp_new.iloc[-400:], log=urls))
+    assert status["vix"]["source"] == "cboe" and data["vix"].iloc[-1] == 23.25
+    assert status["sp500"]["source"] == "cboe" and "matches FRED SP500" in status["sp500"]["detail"]
     out = run.build(data, status, None, NOW, TODAY)
-    su = out["sources_used"]["vix"]
-    assert su["source"] == "yahoo" and su["data_asof"] == out["data_asof"]["vix"] > out["data_asof"]["VIXCLS"]
-    assert "Yahoo ^VIX through" in su["detail"]
+    su = out["sources_used"]
+    assert su["vix"]["source"] == "cboe" and su["vix"]["data_asof"] == str(vix_new.index[-1].date()) > out["data_asof"]["VIXCLS"]
+    assert su["sp500"]["source"] == "cboe"
     t4 = next(b for b in out["blocks"] if b["id"] == "T4")
-    assert t4["today"]["vix"] == 23.25
-    assert not any("stooq" in u for u in urls)  # Stooq is off by default
+    assert t4["today"]["vix"] == 23.25 and "cboe" in t4["today"]["data_source"]
+    assert not any("stooq" in u or "yahoo" in u for u in urls)  # Stooq and Yahoo are off by default
+
+
+def test_cboe_spx_that_disagrees_with_fred_is_rejected(tmp_path, world):
+    bad = world["sp500"].iloc[-400:].copy()
+    bad.iloc[-20:] += 1.0
+    data, status = datamod.load_all(tmp_path / "cache", make_fetch(world, cboe_spx=bad))
+    assert status["sp500"]["source"] == "fred-SP500" and "failed: cboe: disagrees with FRED SP500" in status["sp500"]["detail"]
+    assert data["sp500"].iloc[-1] == world["sp500"].iloc[-1]
+
+
+def test_cboe_history_never_overwrites_cached_long_history(tmp_path, world):
+    cache = tmp_path / "cache"
+    datamod.merge_cache("sp500", world["sp500"], cache)
+    wrong = world["sp500"].iloc[-3000:].copy()
+    wrong.iloc[:-60] *= 1.05                                           # wrong old closes in Cboe's file must be ignored
+    data, _ = datamod.load_all(cache, make_fetch(world, cboe_spx=wrong))
+    assert data["sp500"].iloc[-1000] == world["sp500"].iloc[-1000]
 
 
 def test_vix_falls_back_to_fred_and_says_so(tmp_path, world):
     data, status = datamod.load_all(tmp_path / "cache", make_fetch(world))
-    assert status["vix"]["source"] == "fred" and "fallback FRED VIXCLS" in status["vix"]["detail"]
+    assert status["vix"]["source"] == "fred-VIXCLS" and "failed: cboe" in status["vix"]["detail"]
     out = run.build(data, status, None, NOW, TODAY)
     assert out["sources_used"]["sp500"]["source"] == "fred-SP500"
-    assert "fallback" in out["sources_used"]["vix"]["detail"]
+    assert out["sources_used"]["vix"]["data_asof"] == out["data_asof"]["VIXCLS"]
+
+
+def test_yahoo_is_optional_and_last(tmp_path, world, monkeypatch):
+    monkeypatch.setattr(datamod, "ENABLE_YAHOO", True)
+    newer = _extend(world["VIXCLS"].iloc[-150:], 23.25)
+    urls = []
+    data, status = datamod.load_all(tmp_path / "cache", make_fetch(world, yahoo_vix=newer, log=urls))
+    assert status["vix"]["source"] == "yahoo" and data["vix"].iloc[-1] == 23.25  # nothing higher in priority had the newer bar
+    assert any("yahoo" in u for u in urls)
 
 
 def test_hindsight_flags_in_blocks_and_summary(tmp_path, world):
@@ -173,3 +212,54 @@ def test_hindsight_flags_in_blocks_and_summary(tmp_path, world):
         assert "HINDSIGHT" in by[i]["method"] and by[i]["hindsight_note"]
     md = run.summary_md(out)
     assert md.count("HINDSIGHT FLAG") >= 3 and "Sources used" in md
+
+
+# ---------------------------------------------------------------- same-day completeness
+def _acquire(tmp_path, world, now, bar_after=None, fred_extra=None):
+    """Run engine.acquire with a fake clock. bar_after = number of sleeps after which today's bar appears."""
+    state = {"sleeps": 0}
+    extended = _extend(world["sp500"], float(world["sp500"].iloc[-1]), 1) if bar_after is not None else None
+
+    def fetch(url):
+        if "id=SP500" in url and bar_after is not None and state["sleeps"] >= bar_after:
+            return csv_for("SP500", extended.iloc[-2500:])
+        return make_fetch(world)(url)
+
+    def sleep(sec):
+        assert sec == 20 * 60
+        state["sleeps"] += 1
+
+    data, status, tries = run.acquire(tmp_path / "cache", fetch=fetch, sleep=sleep, now_fn=lambda: now, log=lambda m: None)
+    return data, status, tries, state["sleeps"]
+
+
+def test_waits_nine_times_then_gives_up_on_a_trading_day(tmp_path, world):
+    mon_after_close = datetime(2026, 12, 14, 21, 20, tzinfo=timezone.utc)   # Monday 16:20 New York; the bar for Dec 14 never arrives
+    data, status, tries, sleeps = _acquire(tmp_path, world, mon_after_close)
+    assert tries == 9 == sleeps
+    out = run.build(data, status, None, mon_after_close, date(2026, 12, 14))
+    assert any(s["reason"] == "sp500 not updated for today" for s in out["stale"])
+
+
+def test_stops_waiting_as_soon_as_the_bar_arrives(tmp_path, world):
+    mon_after_close = datetime(2026, 12, 14, 21, 20, tzinfo=timezone.utc)
+    data, status, tries, sleeps = _acquire(tmp_path, world, mon_after_close, bar_after=2)
+    assert tries == 2 == sleeps and data["sp500"].index[-1].date() == date(2026, 12, 14)
+
+
+@pytest.mark.parametrize("now", [
+    datetime(2026, 12, 13, 21, 20, tzinfo=timezone.utc),   # Sunday
+    datetime(2026, 11, 26, 22, 0, tzinfo=timezone.utc),    # Thanksgiving
+    datetime(2026, 7, 3, 21, 20, tzinfo=timezone.utc),     # Independence Day observed (Friday)
+    datetime(2026, 12, 14, 15, 0, tzinfo=timezone.utc),    # Monday 10:00 New York: the day's bar cannot exist yet
+])
+def test_one_try_on_weekends_holidays_and_before_the_close(tmp_path, world, now):
+    _, _, tries, sleeps = _acquire(tmp_path, world, now)
+    assert tries == sleeps == 0
+
+
+def test_nyse_holidays_2026():
+    from engine.nyse import holidays, is_trading_day
+    assert holidays(2026) == {date(2026, 1, 1), date(2026, 1, 19), date(2026, 2, 16), date(2026, 4, 3), date(2026, 5, 25),
+                              date(2026, 6, 19), date(2026, 7, 3), date(2026, 9, 7), date(2026, 11, 26), date(2026, 12, 25)}
+    assert is_trading_day(date(2026, 12, 14)) and not is_trading_day(date(2026, 12, 13)) and is_trading_day(date(2027, 12, 31))

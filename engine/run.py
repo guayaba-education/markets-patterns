@@ -8,12 +8,14 @@ from __future__ import annotations
 import argparse
 import copy
 import json
-from datetime import datetime, timezone
+import time
+from datetime import datetime, time as dtime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from engine import data as datamod
 from engine.common import iso, sanitize
+from engine.nyse import is_trading_day
 from patterns import MODULES
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -124,6 +126,45 @@ def write_outputs(out, out_dir: Path, prev=None):
     return True
 
 
+RETRIES = 9            # extra tries after the first one
+RETRY_WAIT = 20 * 60   # seconds between tries: 9 x 20 minutes = 3 hours
+READY_AT = dtime(16, 20)  # New York time: before this, today's bar cannot exist yet
+
+
+def sp500_is_current(data, today_ny) -> bool:
+    s = data.get("sp500")
+    return s is not None and len(s) > 0 and s.index[-1].date() >= today_ny
+
+
+def should_wait(today_ny, now_ny) -> bool:
+    """Wait for today's bar only on a trading day, after the close. Weekends, holidays and pre-close runs get one try."""
+    return is_trading_day(today_ny) and now_ny.time() >= READY_AT
+
+
+def acquire(cache_dir, fetch=datamod.http_get, sleep=time.sleep, now_fn=None, retries=RETRIES, wait=RETRY_WAIT, log=print):
+    """Download everything; if today's S&P bar is missing on a trading day, wait 20 minutes and retry the same-day sources."""
+    now_fn = now_fn or (lambda: datetime.now(timezone.utc))
+    ny = ZoneInfo("America/New_York")
+    data, status = datamod.load_all(cache_dir, fetch)
+    tries = 0
+    while True:
+        now_ny = now_fn().astimezone(ny)
+        today_ny = now_ny.date()
+        if sp500_is_current(data, today_ny):
+            break
+        if not should_wait(today_ny, now_ny):
+            log(f"S&P bar for {today_ny} not expected yet ({'not a trading day' if not is_trading_day(today_ny) else 'before the close'}); one try only")
+            break
+        if tries >= retries:
+            log(f"S&P bar for {today_ny} still missing after {tries} retries; committing what we have")
+            break
+        tries += 1
+        log(f"S&P bar for {today_ny} missing; waiting {wait // 60} minutes (retry {tries}/{retries})")
+        sleep(wait)
+        datamod.refresh_market(data, status, cache_dir, fetch)
+    return data, status, tries
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-fetch", action="store_true", help="use data/cache only")
@@ -139,9 +180,12 @@ def main(argv=None):
             prev = None
     if a.no_fetch:
         data, status = datamod.load_cache_only(root / "data" / "cache")
+        retries = 0
     else:
-        data, status = datamod.load_all(root / "data" / "cache")
+        data, status, retries = acquire(root / "data" / "cache")
     out = build(data, status, prev)
+    if retries:
+        out["retries_for_todays_bar"] = retries
     changed = write_outputs(out, root / "out", prev)
     print(f"sp500 as of {out['data_asof'].get('sp500')}; blocks={len(out['blocks'])}; stale={len(out['stale'])}; "
           f"{'written' if changed else 'unchanged'}")

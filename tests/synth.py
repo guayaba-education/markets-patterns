@@ -12,10 +12,12 @@ PLANTED = [
     ("2004-06-30", 229.0),                      # C: -12.6% from 262
     ("2004-07-30", 245), ("2004-08-31", 224),   # C retest: undercuts the 229.0 low by 2.2%
     ("2005-06-30", 300),                        # new record
-    ("2005-09-30", 285),                        # D: -5% dip (not an episode)
-    ("2006-01-31", 310),                        # new record
-    ("2006-05-31", 272.0),                      # E: dips -12.26% from 310 (deepest point of today's episode)
-    ("2006-06-30", 282.0),                      # today: bounced to -9.03% from 310
+    ("2005-07-14", 258),                        # F: -14.0% crash in 10 days ...
+    ("2005-07-28", 305),                        # ... new record 10 days later: never holds its low for 14 days
+    ("2005-09-30", 290),                        # D: -4.9% dip (not an episode)
+    ("2006-01-31", 320),                        # new record (peak of today's episode)
+    ("2006-05-31", 280),                        # E: low, -12.5% from 320
+    ("2006-06-20", 290),                        # today: 14 trading days after the low, -9.375% from 320, bounce +3.57%
 ]
 LOWS_15 = ["2001-06-29", "2003-01-31"]
 
@@ -79,3 +81,11 @@ def yahoo_json(s: pd.Series) -> str:
     ts = [int(pd.Timestamp(d).timestamp()) + 14 * 3600 + 1800 for d in s.index]
     return json.dumps({"chart": {"result": [{"meta": {"gmtoffset": -18000}, "timestamp": ts,
                                               "indicators": {"quote": [{"close": [float(v) for v in s.to_numpy()]}]}}]}})
+
+
+def cboe_vix_csv(s: pd.Series) -> str:
+    return "DATE,OPEN,HIGH,LOW,CLOSE\n" + "".join(f"{d:%m/%d/%Y},{v:.6f},{v:.6f},{v:.6f},{v:.6f}\n" for d, v in s.items())
+
+
+def cboe_spx_csv(s: pd.Series) -> str:
+    return "DATE,SPX\n" + "".join(f"{d:%m/%d/%Y},{v:.6f}\n" for d, v in s.items())

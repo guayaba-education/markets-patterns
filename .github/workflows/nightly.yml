@@ -15,7 +15,7 @@ concurrency:
 jobs:
   engine:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 240   # up to 9 x 20-minute waits for the day's S&P bar
     steps:
       - uses: actions/checkout@v4
 

@@ -4,7 +4,7 @@ from datetime import date, timedelta
 import numpy as np
 import pandas as pd
 
-from engine.common import block, clean, fmt_stats, fwd_pct, iso, make_stats, pct_rank
+from engine.common import block, clean, fmt_stats, fwd_pct, iso, make_stats, pct_rank, rank_among
 
 ID = "T6"
 TITLE = "Midterm election cycle: the year after the last close before the election"
@@ -67,14 +67,23 @@ def compute(D, elapsed=None):
         today.update({"cycle_start": iso(idx[i]), "election_day": iso(e), "start_close": clean(c[i]),
                       "trading_days_elapsed": int(N - 1 - i), "return_since_start_pct": ret,
                       "percentile_vs_past_same_elapsed": pct_rank(hist, ret) if ret is not None and hist else None,
+                      "rank_vs_past_midterms": rank_among(ret, hist, f"return since the pre-election close, after {N - 1 - i} trading days"),
+                      "closest_cases": [{"midterm_year": x["midterm_year"], "date": x["date"], "same_elapsed_return_pct": x["fwd_same_elapsed_days"],
+                                         "fwd_252d": x["fwd_252d"]}
+                                        for x in sorted((x for x in cases if x["fwd_same_elapsed_days"] is not None),
+                                                        key=lambda x: abs(x["fwd_same_elapsed_days"] - ret))[:3]],
                       "midterm_year_low_to_date": iso(idx[lo]), "return_from_year_low_pct": clean((c[-1] / c[lo] - 1) * 100)})
     if ret is None:
         summary = (f"The {cur_year or 'current'} midterm election has not yet happened or has no closes after it; "
                    f"past midterms returned {fmt_stats(s252)} over the 252 trading days after the last pre-election close.")
     else:
-        summary = (f"Since the {today['cycle_start']} close the S&P is {ret:+.1f}% after {today['trading_days_elapsed']} trading days "
-                   f"(past midterms at the same point: median {sel['median']:+.1f}%, n={sel['n']}); the full 252 days after the pre-election close "
-                   f"returned {fmt_stats(s252)}.")
+        rk = today["rank_vs_past_midterms"]
+        cl = "; ".join(f"{x['midterm_year']}: {x['same_elapsed_return_pct']:+.1f}% then {x['fwd_252d']:+.1f}% over 252 days"
+                       if x["fwd_252d"] is not None else f"{x['midterm_year']}: {x['same_elapsed_return_pct']:+.1f}%"
+                       for x in today["closest_cases"])
+        summary = (f"Since the {today['cycle_start']} close the S&P is {ret:+.1f}% after {today['trading_days_elapsed']} trading days: "
+                   f"{rk['text'] if rk else 'no rank'} among midterms at the same point (median {sel['median']:+.1f}%, n={sel['n']}). "
+                   f"Closest past cases: {cl}. The full 252 days after the pre-election close returned {fmt_stats(s252)}.")
     method = ("Start = the last S&P close before each midterm election day (Tuesday after the first Monday in November; 1950-2022). "
               "Forward 252-trading-day price return from that close; also the return over the same number of trading days that the current "
               "cycle has run. HINDSIGHT FLAG: midterm-year low = the lowest close of that calendar year, found with hindsight (it is only known at year-end, "

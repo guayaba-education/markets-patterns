@@ -29,7 +29,7 @@ def check(mod, kwargs=None, min_cases=1):
 
 
 def test_t1():
-    check(t01_drawdown, {"depth": -12.0}, min_cases=3)
+    check(t01_drawdown, {"depth": -12.0, "days": 14}, min_cases=3)
 
 
 def test_t2():
@@ -56,9 +56,9 @@ def test_t9():
 def test_t1_sees_no_future_data_when_future_is_scrambled():
     D = synthetic_world()
     s = D["sp500"].copy()
-    a = t01_drawdown.compute({"sp500": s}, depth=-12.0)["cases"]
+    a = t01_drawdown.compute({"sp500": s}, depth=-12.0, days=14)["cases"]
     s2 = s.copy()
     s2[s2.index > CUTOFF] = s2[s2.index > CUTOFF].to_numpy()[::-1]  # scramble everything after the cutoff
-    b = t01_drawdown.compute({"sp500": s2}, depth=-12.0)["cases"]
-    pick = lambda cs: [(c["date"], c["drawdown_at_match_pct"]) for c in cs if pd.Timestamp(c["date"]) <= CUTOFF - MARGIN]  # noqa: E731
+    b = t01_drawdown.compute({"sp500": s2}, depth=-12.0, days=14)["cases"]
+    pick = lambda cs: [(c["date"], c["low_depth_pct"], c["bounce_from_low_pct"]) for c in cs if pd.Timestamp(c["date"]) <= CUTOFF - MARGIN]  # noqa: E731
     assert pick(a) == pick(b) and len(pick(a)) >= 3

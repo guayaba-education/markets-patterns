@@ -103,6 +103,27 @@ def fmt_stats(st: dict, unit: str = "%") -> str:
     return f"median {st['median']:+.1f}{unit} (mean {st['mean']:+.1f}{unit}{hr}, n={st['n']})"
 
 
+def ordinal(n: int) -> str:
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def rank_among(today_value, past_values, what: str = "") -> dict | None:
+    """Where today's value sits among past values, today included: 'weakest of 20', '3rd weakest of 20', 'strongest of 20'."""
+    vals = [float(v) for v in past_values if v is not None]
+    if today_value is None or not vals:
+        return None
+    k = 1 + sum(v < today_value for v in vals)      # 1 = weakest; ties rank above
+    total = len(vals) + 1
+    if k == 1:
+        text = f"weakest of {total}"
+    elif k == total:
+        text = f"strongest of {total}"
+    else:
+        text = f"{ordinal(k)} weakest of {total}"
+    return {"metric": what, "today": clean(today_value), "rank_from_weakest": k, "of": total, "text": text + " (today included)",
+            "past_min": clean(min(vals)), "past_median": clean(float(np.median(vals))), "past_max": clean(max(vals))}
+
+
 def pct_rank(arr, v) -> float | None:
     arr = np.asarray(arr, float)
     arr = arr[~np.isnan(arr)]
