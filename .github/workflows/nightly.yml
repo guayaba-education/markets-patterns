@@ -33,6 +33,20 @@ jobs:
       - name: Run the pattern engine
         run: python -m engine.run
 
+      # econvitals.org builds its numbers with JavaScript, so it is read with headless Chromium.
+      # Every step here is best-effort: a failure leaves out/econvitals.json "partial" and never fails the run.
+      - name: Render econvitals.org (headless Chromium)
+        continue-on-error: true
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+          node scripts/econvitals_render.mjs tmp/econvitals.html tmp/econvitals.reason
+
+      - name: Write out/econvitals.json
+        if: always()
+        continue-on-error: true
+        run: python scripts/econvitals.py --html tmp/econvitals.html --reason tmp/econvitals.reason --out out/econvitals.json
+
       - name: Commit results if anything changed
         run: |
           git config user.name "github-actions[bot]"
