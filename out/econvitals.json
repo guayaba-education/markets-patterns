@@ -1,0 +1,1047 @@
+{
+  "source": "https://econvitals.org",
+  "fetched_at": "2026-12-18T02:32:36Z",
+  "status": "ok",
+  "reason": null,
+  "key_indicators": [
+    {
+      "label": "Real GDP",
+      "value": "4.3% q/q ann.",
+      "number": 4.3,
+      "unit": "q/q ann.",
+      "date": "Q3 2026",
+      "date_iso": null,
+      "extra": []
+    },
+    {
+      "label": "Payrolls",
+      "value": "-6k m/m",
+      "number": -6.0,
+      "unit": "m/m",
+      "date": "Nov 2026",
+      "date_iso": null,
+      "extra": []
+    },
+    {
+      "label": "Unemployment",
+      "value": "4.0%",
+      "number": 4.0,
+      "unit": null,
+      "date": "Nov 2026",
+      "date_iso": null,
+      "extra": []
+    },
+    {
+      "label": "PCE YoY",
+      "value": "3.8%",
+      "number": 3.8,
+      "unit": null,
+      "date": "Oct 2026",
+      "date_iso": null,
+      "extra": []
+    },
+    {
+      "label": "Core PCE YoY",
+      "value": "3.3%",
+      "number": 3.3,
+      "unit": null,
+      "date": "Oct 2026",
+      "date_iso": null,
+      "extra": []
+    },
+    {
+      "label": "Core CPI YoY",
+      "value": "2.9%",
+      "number": 2.9,
+      "unit": null,
+      "date": "Nov 2026",
+      "date_iso": null,
+      "extra": []
+    },
+    {
+      "label": "Fed funds target",
+      "value": "4.00–4.25%",
+      "number": null,
+      "unit": null,
+      "date": "12-17-26",
+      "date_iso": "2026-12-17",
+      "extra": []
+    },
+    {
+      "label": "10-year",
+      "value": "4.99%",
+      "number": 4.99,
+      "unit": null,
+      "date": "12-17-26 close",
+      "date_iso": "2026-12-17",
+      "extra": [
+        "+81 bp YTD"
+      ]
+    },
+    {
+      "label": "10Y–2Y Spread",
+      "value": "18 bp",
+      "number": 18.0,
+      "unit": null,
+      "date": "12-17-26 close",
+      "date_iso": "2026-12-17",
+      "extra": [
+        "-53 bp YTD"
+      ]
+    },
+    {
+      "label": "S&P 500",
+      "value": "7,197",
+      "number": 7197.0,
+      "unit": null,
+      "date": "12-17-26",
+      "date_iso": "2026-12-17",
+      "extra": [
+        "+5.1% YTD"
+      ]
+    },
+    {
+      "label": "Brent",
+      "value": "$87",
+      "number": 87.0,
+      "unit": null,
+      "date": "12-17-26",
+      "date_iso": "2026-12-17",
+      "extra": [
+        "+43.7% YTD"
+      ]
+    },
+    {
+      "label": "Broad dollar",
+      "value": "125.2",
+      "number": 125.2,
+      "unit": null,
+      "date": "12-11-26",
+      "date_iso": "2026-12-11",
+      "extra": [
+        "+4.5% YTD"
+      ]
+    }
+  ],
+  "gdp_nowcasts": [
+    {
+      "source": "Econvitals Composite",
+      "value": "2.2%",
+      "number": 2.2,
+      "band": "± 1.1 pp",
+      "quarter": "Q4 2026",
+      "date": "2026-12-17",
+      "date_iso": "2026-12-17"
+    },
+    {
+      "source": "Econvitals estimate",
+      "value": "1.5%",
+      "number": 1.5,
+      "band": null,
+      "quarter": "Q4 2026",
+      "date": "2026-12-17",
+      "date_iso": "2026-12-17"
+    },
+    {
+      "source": "Atlanta Fed GDPNow",
+      "value": "1.5%",
+      "number": 1.5,
+      "band": null,
+      "quarter": "Q4 2026",
+      "date": "2026-12-17",
+      "date_iso": "2026-12-17"
+    },
+    {
+      "source": "NY Fed Staff Nowcast",
+      "value": "3.0%",
+      "number": 3.0,
+      "band": null,
+      "quarter": "Q4 2026",
+      "date": "2026-12-11",
+      "date_iso": "2026-12-11"
+    },
+    {
+      "source": "Goldman Sachs",
+      "value": "2.4%",
+      "number": 2.4,
+      "band": null,
+      "quarter": "Q4 2026",
+      "date": "2026-12-17",
+      "date_iso": "2026-12-17"
+    },
+    {
+      "source": "Moody’s Analytics",
+      "value": "1.3%",
+      "number": 1.3,
+      "band": null,
+      "quarter": "Q4 2026",
+      "date": "2026-12-16",
+      "date_iso": "2026-12-16"
+    },
+    {
+      "source": "J.P. Morgan",
+      "value": "2.0%",
+      "number": 2.0,
+      "band": null,
+      "quarter": "Q4 2026",
+      "date": "2026-12-04",
+      "date_iso": "2026-12-04"
+    },
+    {
+      "source": "Kalshi market",
+      "value": "2.0%",
+      "number": 2.0,
+      "band": null,
+      "quarter": "Q4 2026",
+      "date": "Dec 17, 4:35 pm ET",
+      "date_iso": null
+    }
+  ],
+  "markets": [
+    {
+      "group": "Rates",
+      "name": "3-month",
+      "as_of": null,
+      "latest": {
+        "text": "4.40%",
+        "num": 4.4
+      },
+      "day_1": {
+        "text": "1 bp",
+        "num": 1.0
+      },
+      "week_1": {
+        "text": "4 bp",
+        "num": 4.0
+      },
+      "ytd": {
+        "text": "73 bp",
+        "num": 73.0
+      }
+    },
+    {
+      "group": "Rates",
+      "name": "2-year",
+      "as_of": null,
+      "latest": {
+        "text": "4.81%",
+        "num": 4.81
+      },
+      "day_1": {
+        "text": "10 bp",
+        "num": 10.0
+      },
+      "week_1": {
+        "text": "3 bp",
+        "num": 3.0
+      },
+      "ytd": {
+        "text": "134 bp",
+        "num": 134.0
+      }
+    },
+    {
+      "group": "Rates",
+      "name": "5-year",
+      "as_of": null,
+      "latest": {
+        "text": "4.82%",
+        "num": 4.82
+      },
+      "day_1": {
+        "text": "9 bp",
+        "num": 9.0
+      },
+      "week_1": {
+        "text": "4 bp",
+        "num": 4.0
+      },
+      "ytd": {
+        "text": "109 bp",
+        "num": 109.0
+      }
+    },
+    {
+      "group": "Rates",
+      "name": "10-year",
+      "as_of": null,
+      "latest": {
+        "text": "4.99%",
+        "num": 4.99
+      },
+      "day_1": {
+        "text": "9 bp",
+        "num": 9.0
+      },
+      "week_1": {
+        "text": "6 bp",
+        "num": 6.0
+      },
+      "ytd": {
+        "text": "81 bp",
+        "num": 81.0
+      }
+    },
+    {
+      "group": "Rates",
+      "name": "30-year",
+      "as_of": null,
+      "latest": {
+        "text": "5.38%",
+        "num": 5.38
+      },
+      "day_1": {
+        "text": "8 bp",
+        "num": 8.0
+      },
+      "week_1": {
+        "text": "8 bp",
+        "num": 8.0
+      },
+      "ytd": {
+        "text": "54 bp",
+        "num": 54.0
+      }
+    },
+    {
+      "group": "Rates",
+      "name": "2s10s slope",
+      "as_of": null,
+      "latest": {
+        "text": "18 bp",
+        "num": 18.0
+      },
+      "day_1": {
+        "text": "−1 bp",
+        "num": -1.0
+      },
+      "week_1": {
+        "text": "3 bp",
+        "num": 3.0
+      },
+      "ytd": {
+        "text": "−53 bp",
+        "num": -53.0
+      }
+    },
+    {
+      "group": "Rates",
+      "name": "30-year mortgage",
+      "as_of": null,
+      "latest": {
+        "text": "7.15%",
+        "num": 7.15
+      },
+      "day_1": {
+        "text": "–",
+        "num": null
+      },
+      "week_1": {
+        "text": "−8 bp",
+        "num": -8.0
+      },
+      "ytd": {
+        "text": "100 bp",
+        "num": 100.0
+      }
+    },
+    {
+      "group": "Inflation-priced",
+      "name": "Real 10y",
+      "as_of": null,
+      "latest": {
+        "text": "2.86%",
+        "num": 2.86
+      },
+      "day_1": {
+        "text": "5 bp",
+        "num": 5.0
+      },
+      "week_1": {
+        "text": "6 bp",
+        "num": 6.0
+      },
+      "ytd": {
+        "text": "93 bp",
+        "num": 93.0
+      }
+    },
+    {
+      "group": "Inflation-priced",
+      "name": "10y breakeven",
+      "as_of": null,
+      "latest": {
+        "text": "2.13%",
+        "num": 2.13
+      },
+      "day_1": {
+        "text": "4 bp",
+        "num": 4.0
+      },
+      "week_1": {
+        "text": "0 bp",
+        "num": 0.0
+      },
+      "ytd": {
+        "text": "−12 bp",
+        "num": -12.0
+      }
+    },
+    {
+      "group": "Inflation-priced",
+      "name": "5y5y fwd breakeven",
+      "as_of": null,
+      "latest": {
+        "text": "2.15%",
+        "num": 2.15
+      },
+      "day_1": {
+        "text": "4 bp",
+        "num": 4.0
+      },
+      "week_1": {
+        "text": "3 bp",
+        "num": 3.0
+      },
+      "ytd": {
+        "text": "−9 bp",
+        "num": -9.0
+      }
+    },
+    {
+      "group": "Credit & risk",
+      "name": "VIX",
+      "as_of": null,
+      "latest": {
+        "text": "20.38",
+        "num": 20.38
+      },
+      "day_1": {
+        "text": "−3.39",
+        "num": -3.39
+      },
+      "week_1": {
+        "text": "−5.85",
+        "num": -5.85
+      },
+      "ytd": {
+        "text": "5.43",
+        "num": 5.43
+      }
+    },
+    {
+      "group": "Credit & risk",
+      "name": "NFCI",
+      "as_of": "Dec 11, 2026",
+      "latest": {
+        "text": "−0.43",
+        "num": -0.43
+      },
+      "day_1": {
+        "text": "–",
+        "num": null
+      },
+      "week_1": {
+        "text": "0.00",
+        "num": 0.0
+      },
+      "ytd": {
+        "text": "0.10",
+        "num": 0.1
+      }
+    },
+    {
+      "group": "FX (% changes)",
+      "name": "Dollar (DXY)",
+      "as_of": null,
+      "latest": {
+        "text": "106",
+        "num": 106.0
+      },
+      "day_1": {
+        "text": "−0.5%",
+        "num": -0.5
+      },
+      "week_1": {
+        "text": "0.4%",
+        "num": 0.4
+      },
+      "ytd": {
+        "text": "7.9%",
+        "num": 7.9
+      }
+    },
+    {
+      "group": "FX (% changes)",
+      "name": "EUR/USD",
+      "as_of": null,
+      "latest": {
+        "text": "1.07",
+        "num": 1.07
+      },
+      "day_1": {
+        "text": "0.6%",
+        "num": 0.6
+      },
+      "week_1": {
+        "text": "−0.3%",
+        "num": -0.3
+      },
+      "ytd": {
+        "text": "−8.7%",
+        "num": -8.7
+      }
+    },
+    {
+      "group": "FX (% changes)",
+      "name": "GBP/USD",
+      "as_of": null,
+      "latest": {
+        "text": "1.28",
+        "num": 1.28
+      },
+      "day_1": {
+        "text": "0.3%",
+        "num": 0.3
+      },
+      "week_1": {
+        "text": "−0.9%",
+        "num": -0.9
+      },
+      "ytd": {
+        "text": "−5.0%",
+        "num": -5.0
+      }
+    },
+    {
+      "group": "FX (% changes)",
+      "name": "USD/JPY",
+      "as_of": null,
+      "latest": {
+        "text": "162",
+        "num": 162.0
+      },
+      "day_1": {
+        "text": "−0.4%",
+        "num": -0.4
+      },
+      "week_1": {
+        "text": "0.0%",
+        "num": 0.0
+      },
+      "ytd": {
+        "text": "3.0%",
+        "num": 3.0
+      }
+    },
+    {
+      "group": "FX (% changes)",
+      "name": "USD/CHF",
+      "as_of": null,
+      "latest": {
+        "text": "0.87",
+        "num": 0.87
+      },
+      "day_1": {
+        "text": "−0.7%",
+        "num": -0.7
+      },
+      "week_1": {
+        "text": "0.2%",
+        "num": 0.2
+      },
+      "ytd": {
+        "text": "9.3%",
+        "num": 9.3
+      }
+    },
+    {
+      "group": "FX (% changes)",
+      "name": "USD/CAD",
+      "as_of": null,
+      "latest": {
+        "text": "1.44",
+        "num": 1.44
+      },
+      "day_1": {
+        "text": "−0.3%",
+        "num": -0.3
+      },
+      "week_1": {
+        "text": "0.3%",
+        "num": 0.3
+      },
+      "ytd": {
+        "text": "5.2%",
+        "num": 5.2
+      }
+    },
+    {
+      "group": "FX (% changes)",
+      "name": "USD/CNY",
+      "as_of": null,
+      "latest": {
+        "text": "6.70",
+        "num": 6.7
+      },
+      "day_1": {
+        "text": "−0.2%",
+        "num": -0.2
+      },
+      "week_1": {
+        "text": "0.3%",
+        "num": 0.3
+      },
+      "ytd": {
+        "text": "−4.2%",
+        "num": -4.2
+      }
+    },
+    {
+      "group": "Commodities (front-month futures; % changes)",
+      "name": "WTI ($/bbl, front-month)",
+      "as_of": null,
+      "latest": {
+        "text": "80.60",
+        "num": 80.6
+      },
+      "day_1": {
+        "text": "2.9%",
+        "num": 2.9
+      },
+      "week_1": {
+        "text": "−1.6%",
+        "num": -1.6
+      },
+      "ytd": {
+        "text": "40.4%",
+        "num": 40.4
+      }
+    },
+    {
+      "group": "Commodities (front-month futures; % changes)",
+      "name": "Brent ($/bbl, front-month)",
+      "as_of": null,
+      "latest": {
+        "text": "87.50",
+        "num": 87.5
+      },
+      "day_1": {
+        "text": "1.5%",
+        "num": 1.5
+      },
+      "week_1": {
+        "text": "−3.0%",
+        "num": -3.0
+      },
+      "ytd": {
+        "text": "43.7%",
+        "num": 43.7
+      }
+    },
+    {
+      "group": "Commodities (front-month futures; % changes)",
+      "name": "Natural gas ($/MMBtu, front-month)",
+      "as_of": null,
+      "latest": {
+        "text": "3.63",
+        "num": 3.63
+      },
+      "day_1": {
+        "text": "−6.9%",
+        "num": -6.9
+      },
+      "week_1": {
+        "text": "−8.7%",
+        "num": -8.7
+      },
+      "ytd": {
+        "text": "−1.5%",
+        "num": -1.5
+      }
+    },
+    {
+      "group": "Commodities (front-month futures; % changes)",
+      "name": "Gold ($/oz, front-month)",
+      "as_of": null,
+      "latest": {
+        "text": "3,714",
+        "num": 3714.0
+      },
+      "day_1": {
+        "text": "2.1%",
+        "num": 2.1
+      },
+      "week_1": {
+        "text": "−0.8%",
+        "num": -0.8
+      },
+      "ytd": {
+        "text": "−14.4%",
+        "num": -14.4
+      }
+    },
+    {
+      "group": "Commodities (front-month futures; % changes)",
+      "name": "Silver ($/oz, front-month)",
+      "as_of": null,
+      "latest": {
+        "text": "43.61",
+        "num": 43.61
+      },
+      "day_1": {
+        "text": "5.4%",
+        "num": 5.4
+      },
+      "week_1": {
+        "text": "−0.7%",
+        "num": -0.7
+      },
+      "ytd": {
+        "text": "−37.8%",
+        "num": -37.8
+      }
+    },
+    {
+      "group": "Commodities (front-month futures; % changes)",
+      "name": "Copper ($/lb, front-month)",
+      "as_of": null,
+      "latest": {
+        "text": "5.49",
+        "num": 5.49
+      },
+      "day_1": {
+        "text": "5.1%",
+        "num": 5.1
+      },
+      "week_1": {
+        "text": "0.2%",
+        "num": 0.2
+      },
+      "ytd": {
+        "text": "−2.5%",
+        "num": -2.5
+      }
+    },
+    {
+      "group": "Equities",
+      "name": "S&P 500",
+      "as_of": null,
+      "latest": {
+        "text": "7,197",
+        "num": 7197.0
+      },
+      "day_1": {
+        "text": "3.2%",
+        "num": 3.2
+      },
+      "week_1": {
+        "text": "2.1%",
+        "num": 2.1
+      },
+      "ytd": {
+        "text": "5.1%",
+        "num": 5.1
+      }
+    },
+    {
+      "group": "Equities",
+      "name": "Nasdaq Composite",
+      "as_of": null,
+      "latest": {
+        "text": "24,420",
+        "num": 24420.0
+      },
+      "day_1": {
+        "text": "4.1%",
+        "num": 4.1
+      },
+      "week_1": {
+        "text": "4.7%",
+        "num": 4.7
+      },
+      "ytd": {
+        "text": "5.1%",
+        "num": 5.1
+      }
+    },
+    {
+      "group": "Equities",
+      "name": "Russell 2000",
+      "as_of": null,
+      "latest": {
+        "text": "2,668",
+        "num": 2668.0
+      },
+      "day_1": {
+        "text": "2.3%",
+        "num": 2.3
+      },
+      "week_1": {
+        "text": "0.6%",
+        "num": 0.6
+      },
+      "ytd": {
+        "text": "7.5%",
+        "num": 7.5
+      }
+    }
+  ],
+  "fed": {
+    "target_range": {
+      "text": "4.00–4.25%",
+      "low": 4.0,
+      "high": 4.25,
+      "as_of": "as of Dec 17, 2026"
+    },
+    "next_meeting": "Jan 27",
+    "hike_odds_cme": {
+      "text": "83%",
+      "num": 83.0
+    },
+    "hike_odds_kalshi": {
+      "text": "82%",
+      "num": 82.0
+    },
+    "year_end_implied_rate": {
+      "text": "4.13%",
+      "num": 4.13
+    },
+    "year_end_modal": "modal 4.13%",
+    "year_end_change_1w": "Δ1w 0.00",
+    "moves_priced_year_end": {
+      "text": "0.00",
+      "num": 0.0
+    },
+    "market_table_rows": [
+      {
+        "group": "Fed (implied)",
+        "name": "Next meeting",
+        "as_of": null,
+        "latest": {
+          "text": "82%",
+          "num": 82.0
+        },
+        "day_1": {
+          "text": "0",
+          "num": 0.0
+        },
+        "week_1": {
+          "text": "+16",
+          "num": 16.0
+        },
+        "ytd": {
+          "text": "–",
+          "num": null
+        }
+      },
+      {
+        "group": "Fed (implied)",
+        "name": "Year-end",
+        "as_of": null,
+        "latest": {
+          "text": "4.13%",
+          "num": 4.13
+        },
+        "day_1": {
+          "text": "0.00",
+          "num": 0.0
+        },
+        "week_1": {
+          "text": "0.00",
+          "num": 0.0
+        },
+        "ytd": {
+          "text": "1.08",
+          "num": 1.08
+        }
+      }
+    ]
+  },
+  "household_finance": {
+    "through": "Through Q3 2026",
+    "columns": [
+      "Household finance",
+      "Latest",
+      "Year ago"
+    ],
+    "rows": [
+      {
+        "name": "Debt, % of disposable income",
+        "as_of": null,
+        "latest": {
+          "text": "91.3",
+          "num": 91.3
+        },
+        "year_ago": {
+          "text": "92.1",
+          "num": 92.1
+        }
+      },
+      {
+        "name": "Debt service ratio (%)",
+        "as_of": null,
+        "latest": {
+          "text": "11.1",
+          "num": 11.1
+        },
+        "year_ago": {
+          "text": "11.2",
+          "num": 11.2
+        }
+      },
+      {
+        "name": "Interest payments, % of income",
+        "as_of": "Oct 2026",
+        "latest": {
+          "text": "2.5",
+          "num": 2.5
+        },
+        "year_ago": {
+          "text": "2.5",
+          "num": 2.5
+        }
+      },
+      {
+        "name": "90+ days delinquent, all consumer credit (%)",
+        "as_of": null,
+        "latest": {
+          "text": "3.3",
+          "num": 3.3
+        },
+        "year_ago": {
+          "text": "3.0",
+          "num": 3.0
+        }
+      },
+      {
+        "name": "Net worth / disposable income",
+        "as_of": null,
+        "latest": {
+          "text": "8.1",
+          "num": 8.1
+        },
+        "year_ago": {
+          "text": "7.8",
+          "num": 7.8
+        }
+      },
+      {
+        "name": "Bottom 50% share of wealth (%)",
+        "as_of": "Q2 2026",
+        "latest": {
+          "text": "2.3",
+          "num": 2.3
+        },
+        "year_ago": {
+          "text": "2.4",
+          "num": 2.4
+        }
+      },
+      {
+        "name": "Chance of missing a payment (%)",
+        "as_of": "Nov 2026",
+        "latest": {
+          "text": "12.4",
+          "num": 12.4
+        },
+        "year_ago": {
+          "text": "13.7",
+          "num": 13.7
+        }
+      }
+    ]
+  },
+  "housing_finance": {
+    "through": "Through Q3 2026",
+    "columns": [
+      "Housing finance",
+      "Latest",
+      "Year ago"
+    ],
+    "rows": [
+      {
+        "name": "30-year mortgage rate (%)",
+        "as_of": "Dec 2026",
+        "latest": {
+          "text": "7.15",
+          "num": 7.15
+        },
+        "year_ago": {
+          "text": "6.22",
+          "num": 6.22
+        }
+      },
+      {
+        "name": "House prices to income (Jan 2000 = 100)",
+        "as_of": "Sep 2026",
+        "latest": {
+          "text": "117",
+          "num": 117.0
+        },
+        "year_ago": {
+          "text": "119",
+          "num": 119.0
+        }
+      },
+      {
+        "name": "Homeowners’ equity, % of home values",
+        "as_of": null,
+        "latest": {
+          "text": "71.7",
+          "num": 71.7
+        },
+        "year_ago": {
+          "text": "71.6",
+          "num": 71.6
+        }
+      },
+      {
+        "name": "Single-family mortgage delinquency (%)",
+        "as_of": null,
+        "latest": {
+          "text": "1.81",
+          "num": 1.81
+        },
+        "year_ago": {
+          "text": "1.79",
+          "num": 1.79
+        }
+      }
+    ]
+  },
+  "sigma": {
+    "activity": {
+      "vs_history": {
+        "value": "−0.4 σ",
+        "number": -0.4,
+        "read": "about usual",
+        "date": "through Dec 11, 2026",
+        "date_iso": "2026-12-11"
+      },
+      "vs_forecasts": {
+        "value": "+0.3 σ",
+        "number": 0.3,
+        "read": "about as expected",
+        "date": "through Dec 11, 2026",
+        "date_iso": "2026-12-11"
+      }
+    },
+    "inflation": {
+      "vs_history": {
+        "value": "+1.5 σ",
+        "number": 1.5,
+        "read": "much higher than usual",
+        "date": "through Dec 11, 2026",
+        "date_iso": "2026-12-11"
+      },
+      "vs_forecasts": {
+        "value": "0.0 σ",
+        "number": 0.0,
+        "read": "about as expected",
+        "date": "through Dec 11, 2026",
+        "date_iso": "2026-12-11"
+      }
+    }
+  }
+}
