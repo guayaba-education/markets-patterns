@@ -1,8 +1,8 @@
 {
   "source": "https://econvitals.org",
-  "fetched_at": "2026-12-19T02:39:27Z",
-  "status": "ok",
-  "reason": null,
+  "fetched_at": "2026-12-22T02:45:32Z",
+  "status": "partial",
+  "reason": "fed: section missing or empty",
   "key_indicators": [
     {
       "label": "Real GDP",
@@ -63,75 +63,75 @@
       "value": "4.00–4.25%",
       "number": null,
       "unit": null,
-      "date": "12-18-26",
-      "date_iso": "2026-12-18",
+      "date": "12-21-26",
+      "date_iso": "2026-12-21",
       "extra": []
     },
     {
       "label": "10-year",
-      "value": "4.98%",
-      "number": 4.98,
+      "value": "5.02%",
+      "number": 5.02,
       "unit": null,
-      "date": "12-18-26 close",
-      "date_iso": "2026-12-18",
+      "date": "12-21-26 close",
+      "date_iso": "2026-12-21",
       "extra": [
-        "+80 bp YTD"
+        "+84 bp YTD"
       ]
     },
     {
       "label": "10Y–2Y Spread",
-      "value": "17 bp",
-      "number": 17.0,
+      "value": "16 bp",
+      "number": 16.0,
       "unit": null,
-      "date": "12-18-26 close",
-      "date_iso": "2026-12-18",
+      "date": "12-21-26 close",
+      "date_iso": "2026-12-21",
       "extra": [
-        "-54 bp YTD"
+        "-55 bp YTD"
       ]
     },
     {
       "label": "S&P 500",
-      "value": "7,301",
-      "number": 7301.0,
+      "value": "7,349",
+      "number": 7349.0,
       "unit": null,
-      "date": "12-18-26",
-      "date_iso": "2026-12-18",
+      "date": "12-21-26",
+      "date_iso": "2026-12-21",
       "extra": [
-        "+6.7% YTD"
+        "+7.4% YTD"
       ]
     },
     {
       "label": "Brent",
-      "value": "$88",
-      "number": 88.0,
+      "value": "$89",
+      "number": 89.0,
       "unit": null,
-      "date": "12-18-26",
-      "date_iso": "2026-12-18",
+      "date": "12-21-26",
+      "date_iso": "2026-12-21",
       "extra": [
-        "+45.0% YTD"
+        "+45.8% YTD"
       ]
     },
     {
       "label": "Broad dollar",
-      "value": "125.2",
-      "number": 125.2,
+      "value": "125.9",
+      "number": 125.9,
       "unit": null,
-      "date": "12-11-26",
-      "date_iso": "2026-12-11",
+      "date": "12-18-26",
+      "date_iso": "2026-12-18",
       "extra": [
-        "+4.5% YTD"
+        "+5.1% YTD"
       ]
     }
   ],
   "gdp_nowcasts": [
     {
       "source": "Econvitals Composite",
-      "value": "1.8%",
-      "number": 1.8,
+      "value": "1.9%",
+      "number": 1.9,
       "band": "± 1.1 pp",
       "quarter": "Q4 2026",
-      "date": "2026-12-18",
-      "date_iso": "2026-12-18"
+      "date": "2026-12-21",
+      "date_iso": "2026-12-21"
     },
     {
       "source": "Econvitals estimate",
@@ -139,8 +139,8 @@
       "number": 1.5,
       "band": null,
       "quarter": "Q4 2026",
-      "date": "2026-12-18",
-      "date_iso": "2026-12-18"
+      "date": "2026-12-21",
+      "date_iso": "2026-12-21"
     },
     {
       "source": "Atlanta Fed GDPNow",
@@ -175,8 +175,8 @@
       "number": 2.4,
       "band": null,
       "quarter": "Q4 2026",
-      "date": "2026-12-17",
-      "date_iso": "2026-12-17"
+      "date": "2026-12-20",
+      "date_iso": "2026-12-20"
     },
     {
       "source": "Moody’s Analytics",
@@ -193,8 +193,8 @@
       "number": 2.0,
       "band": null,
       "quarter": "Q4 2026",
-      "date": "2026-12-04",
-      "date_iso": "2026-12-04"
+      "date": "2026-12-19",
+      "date_iso": "2026-12-19"
     },
     {
       "source": "Kalshi market",
@@ -202,7 +202,7 @@
       "number": 2.0,
       "band": null,
       "quarter": "Q4 2026",
-      "date": "Dec 18, 4:37 pm ET",
+      "date": "Dec 21, 4:35 pm ET",
       "date_iso": null
     }
   ],
@@ -212,20 +212,20 @@
       "name": "3-month",
       "as_of": null,
       "latest": {
-        "text": "4.42%",
-        "num": 4.42
+        "text": "4.45%",
+        "num": 4.45
       },
       "day_1": {
-        "text": "2 bp",
-        "num": 2.0
+        "text": "3 bp",
+        "num": 3.0
       },
       "week_1": {
-        "text": "5 bp",
-        "num": 5.0
+        "text": "6 bp",
+        "num": 6.0
       },
       "ytd": {
-        "text": "75 bp",
-        "num": 75.0
+        "text": "78 bp",
+        "num": 78.0
       }
     },
     {
@@ -233,20 +233,20 @@
       "name": "2-year",
       "as_of": null,
       "latest": {
-        "text": "4.81%",
-        "num": 4.81
+        "text": "4.86%",
+        "num": 4.86
       },
       "day_1": {
-        "text": "0 bp",
-        "num": 0.0
+        "text": "5 bp",
+        "num": 5.0
       },
       "week_1": {
-        "text": "7 bp",
-        "num": 7.0
+        "text": "14 bp",
+        "num": 14.0
       },
       "ytd": {
-        "text": "134 bp",
-        "num": 134.0
+        "text": "139 bp",
+        "num": 139.0
       }
     },
     {
@@ -254,20 +254,20 @@
       "name": "5-year",
       "as_of": null,
       "latest": {
-        "text": "4.82%",
-        "num": 4.82
+        "text": "4.86%",
+        "num": 4.86
       },
       "day_1": {
-        "text": "0 bp",
-        "num": 0.0
+        "text": "4 bp",
+        "num": 4.0
       },
       "week_1": {
-        "text": "9 bp",
-        "num": 9.0
+        "text": "16 bp",
+        "num": 16.0
       },
       "ytd": {
-        "text": "109 bp",
-        "num": 109.0
+        "text": "113 bp",
+        "num": 113.0
       }
     },
     {
@@ -275,20 +275,20 @@
       "name": "10-year",
       "as_of": null,
       "latest": {
-        "text": "4.98%",
-        "num": 4.98
+        "text": "5.02%",
+        "num": 5.02
       },
       "day_1": {
-        "text": "−1 bp",
-        "num": -1.0
+        "text": "4 bp",
+        "num": 4.0
       },
       "week_1": {
-        "text": "10 bp",
-        "num": 10.0
+        "text": "16 bp",
+        "num": 16.0
       },
       "ytd": {
-        "text": "80 bp",
-        "num": 80.0
+        "text": "84 bp",
+        "num": 84.0
       }
     },
     {
@@ -296,20 +296,20 @@
       "name": "30-year",
       "as_of": null,
       "latest": {
-        "text": "5.37%",
-        "num": 5.37
+        "text": "5.41%",
+        "num": 5.41
       },
       "day_1": {
-        "text": "−1 bp",
-        "num": -1.0
+        "text": "4 bp",
+        "num": 4.0
       },
       "week_1": {
-        "text": "11 bp",
-        "num": 11.0
+        "text": "17 bp",
+        "num": 17.0
       },
       "ytd": {
-        "text": "53 bp",
-        "num": 53.0
+        "text": "57 bp",
+        "num": 57.0
       }
     },
     {
@@ -317,20 +317,20 @@
       "name": "2s10s slope",
       "as_of": null,
       "latest": {
-        "text": "17 bp",
-        "num": 17.0
+        "text": "16 bp",
+        "num": 16.0
       },
       "day_1": {
         "text": "−1 bp",
         "num": -1.0
       },
       "week_1": {
-        "text": "3 bp",
-        "num": 3.0
+        "text": "2 bp",
+        "num": 2.0
       },
       "ytd": {
-        "text": "−54 bp",
-        "num": -54.0
+        "text": "−55 bp",
+        "num": -55.0
       }
     },
     {
@@ -359,20 +359,20 @@
       "name": "Real 10y",
       "as_of": null,
       "latest": {
-        "text": "2.84%",
-        "num": 2.84
+        "text": "2.87%",
+        "num": 2.87
       },
       "day_1": {
-        "text": "−2 bp",
-        "num": -2.0
+        "text": "3 bp",
+        "num": 3.0
       },
       "week_1": {
-        "text": "5 bp",
-        "num": 5.0
+        "text": "9 bp",
+        "num": 9.0
       },
       "ytd": {
-        "text": "91 bp",
-        "num": 91.0
+        "text": "94 bp",
+        "num": 94.0
       }
     },
     {
@@ -380,20 +380,20 @@
       "name": "10y breakeven",
       "as_of": null,
       "latest": {
-        "text": "2.14%",
-        "num": 2.14
+        "text": "2.15%",
+        "num": 2.15
       },
       "day_1": {
         "text": "1 bp",
         "num": 1.0
       },
       "week_1": {
-        "text": "5 bp",
-        "num": 5.0
+        "text": "7 bp",
+        "num": 7.0
       },
       "ytd": {
-        "text": "−11 bp",
-        "num": -11.0
+        "text": "−10 bp",
+        "num": -10.0
       }
     },
     {
@@ -401,20 +401,20 @@
       "name": "5y5y fwd breakeven",
       "as_of": null,
       "latest": {
-        "text": "2.15%",
-        "num": 2.15
+        "text": "2.17%",
+        "num": 2.17
       },
       "day_1": {
-        "text": "0 bp",
-        "num": 0.0
+        "text": "2 bp",
+        "num": 2.0
       },
       "week_1": {
-        "text": "6 bp",
-        "num": 6.0
+        "text": "8 bp",
+        "num": 8.0
       },
       "ytd": {
-        "text": "−9 bp",
-        "num": -9.0
+        "text": "−7 bp",
+        "num": -7.0
       }
     },
     {
@@ -422,20 +422,41 @@
       "name": "VIX",
       "as_of": null,
       "latest": {
-        "text": "17.39",
-        "num": 17.39
+        "text": "17.00",
+        "num": 17.0
       },
       "day_1": {
-        "text": "−2.99",
-        "num": -2.99
+        "text": "−0.39",
+        "num": -0.39
       },
       "week_1": {
-        "text": "−5.86",
-        "num": -5.86
+        "text": "−7.61",
+        "num": -7.61
       },
       "ytd": {
-        "text": "2.44",
-        "num": 2.44
+        "text": "2.05",
+        "num": 2.05
+      }
+    },
+    {
+      "group": "Credit & risk",
+      "name": "Baa–10y spread",
+      "as_of": "Dec 17, 2026",
+      "latest": {
+        "text": "159 bp",
+        "num": 159.0
+      },
+      "day_1": {
+        "text": "−6 bp",
+        "num": -6.0
+      },
+      "week_1": {
+        "text": "3 bp",
+        "num": 3.0
+      },
+      "ytd": {
+        "text": "−13 bp",
+        "num": -13.0
       }
     },
     {
@@ -468,16 +489,16 @@
         "num": 106.0
       },
       "day_1": {
-        "text": "0.4%",
-        "num": 0.4
+        "text": "−0.1%",
+        "num": -0.1
       },
       "week_1": {
-        "text": "0.9%",
-        "num": 0.9
+        "text": "0.2%",
+        "num": 0.2
       },
       "ytd": {
-        "text": "8.3%",
-        "num": 8.3
+        "text": "8.0%",
+        "num": 8.0
       }
     },
     {
@@ -489,16 +510,16 @@
         "num": 1.07
       },
       "day_1": {
-        "text": "−0.5%",
-        "num": -0.5
+        "text": "0.2%",
+        "num": 0.2
       },
       "week_1": {
-        "text": "−1.0%",
-        "num": -1.0
+        "text": "−0.4%",
+        "num": -0.4
       },
       "ytd": {
-        "text": "−9.1%",
-        "num": -9.1
+        "text": "−8.9%",
+        "num": -8.9
       }
     },
     {
@@ -510,12 +531,12 @@
         "num": 1.28
       },
       "day_1": {
-        "text": "−0.1%",
-        "num": -0.1
+        "text": "0.0%",
+        "num": 0.0
       },
       "week_1": {
-        "text": "−1.1%",
-        "num": -1.1
+        "text": "−0.5%",
+        "num": -0.5
       },
       "ytd": {
         "text": "−5.1%",
@@ -531,12 +552,12 @@
         "num": 162.0
       },
       "day_1": {
-        "text": "0.2%",
-        "num": 0.2
+        "text": "−0.1%",
+        "num": -0.1
       },
       "week_1": {
-        "text": "0.3%",
-        "num": 0.3
+        "text": "−0.1%",
+        "num": -0.1
       },
       "ytd": {
         "text": "3.1%",
@@ -552,16 +573,16 @@
         "num": 0.87
       },
       "day_1": {
-        "text": "0.3%",
-        "num": 0.3
+        "text": "−0.2%",
+        "num": -0.2
       },
       "week_1": {
-        "text": "0.8%",
-        "num": 0.8
+        "text": "−0.1%",
+        "num": -0.1
       },
       "ytd": {
-        "text": "9.6%",
-        "num": 9.6
+        "text": "9.1%",
+        "num": 9.1
       }
     },
     {
@@ -573,16 +594,16 @@
         "num": 1.44
       },
       "day_1": {
-        "text": "−0.1%",
-        "num": -0.1
+        "text": "−0.3%",
+        "num": -0.3
       },
       "week_1": {
-        "text": "0.3%",
-        "num": 0.3
+        "text": "−0.4%",
+        "num": -0.4
       },
       "ytd": {
-        "text": "5.1%",
-        "num": 5.1
+        "text": "4.7%",
+        "num": 4.7
       }
     },
     {
@@ -598,12 +619,12 @@
         "num": -0.1
       },
       "week_1": {
-        "text": "0.2%",
-        "num": 0.2
+        "text": "0.0%",
+        "num": 0.0
       },
       "ytd": {
-        "text": "−4.3%",
-        "num": -4.3
+        "text": "−4.2%",
+        "num": -4.2
       }
     },
     {
@@ -611,20 +632,20 @@
       "name": "WTI ($/bbl, front-month)",
       "as_of": null,
       "latest": {
-        "text": "81.10",
-        "num": 81.1
+        "text": "81.80",
+        "num": 81.8
       },
       "day_1": {
-        "text": "−0.6%",
-        "num": -0.6
+        "text": "0.7%",
+        "num": 0.7
       },
       "week_1": {
-        "text": "5.0%",
-        "num": 5.0
+        "text": "5.5%",
+        "num": 5.5
       },
       "ytd": {
-        "text": "41.2%",
-        "num": 41.2
+        "text": "42.5%",
+        "num": 42.5
       }
     },
     {
@@ -632,20 +653,20 @@
       "name": "Brent ($/bbl, front-month)",
       "as_of": null,
       "latest": {
-        "text": "88.20",
-        "num": 88.2
+        "text": "88.70",
+        "num": 88.7
       },
       "day_1": {
-        "text": "−1.6%",
-        "num": -1.6
+        "text": "−1.4%",
+        "num": -1.4
       },
       "week_1": {
-        "text": "4.1%",
-        "num": 4.1
+        "text": "4.7%",
+        "num": 4.7
       },
       "ytd": {
-        "text": "45.0%",
-        "num": 45.0
+        "text": "45.8%",
+        "num": 45.8
       }
     },
     {
@@ -653,20 +674,20 @@
       "name": "Natural gas ($/MMBtu, front-month)",
       "as_of": null,
       "latest": {
-        "text": "3.57",
-        "num": 3.57
+        "text": "3.48",
+        "num": 3.48
       },
       "day_1": {
-        "text": "−1.0%",
-        "num": -1.0
+        "text": "−2.4%",
+        "num": -2.4
       },
       "week_1": {
-        "text": "−10.1%",
-        "num": -10.1
+        "text": "−11.6%",
+        "num": -11.6
       },
       "ytd": {
-        "text": "−3.1%",
-        "num": -3.1
+        "text": "−5.5%",
+        "num": -5.5
       }
     },
     {
@@ -674,20 +695,20 @@
       "name": "Gold ($/oz, front-month)",
       "as_of": null,
       "latest": {
-        "text": "3,675",
-        "num": 3675.0
+        "text": "3,635",
+        "num": 3635.0
       },
       "day_1": {
-        "text": "−1.6%",
-        "num": -1.6
+        "text": "−1.2%",
+        "num": -1.2
       },
       "week_1": {
-        "text": "−1.8%",
-        "num": -1.8
+        "text": "−1.5%",
+        "num": -1.5
       },
       "ytd": {
-        "text": "−15.3%",
-        "num": -15.3
+        "text": "−16.3%",
+        "num": -16.3
       }
     },
     {
@@ -695,20 +716,20 @@
       "name": "Silver ($/oz, front-month)",
       "as_of": null,
       "latest": {
-        "text": "43.10",
-        "num": 43.1
+        "text": "42.28",
+        "num": 42.28
       },
       "day_1": {
-        "text": "−0.5%",
-        "num": -0.5
+        "text": "−1.1%",
+        "num": -1.1
       },
       "week_1": {
-        "text": "−0.4%",
-        "num": -0.4
+        "text": "1.3%",
+        "num": 1.3
       },
       "ytd": {
-        "text": "−38.5%",
-        "num": -38.5
+        "text": "−39.7%",
+        "num": -39.7
       }
     },
     {
@@ -716,20 +737,20 @@
       "name": "Copper ($/lb, front-month)",
       "as_of": null,
       "latest": {
-        "text": "5.47",
-        "num": 5.47
+        "text": "5.50",
+        "num": 5.5
       },
       "day_1": {
-        "text": "1.0%",
-        "num": 1.0
+        "text": "2.1%",
+        "num": 2.1
       },
       "week_1": {
-        "text": "1.4%",
-        "num": 1.4
+        "text": "5.0%",
+        "num": 5.0
       },
       "ytd": {
-        "text": "−2.9%",
-        "num": -2.9
+        "text": "−2.3%",
+        "num": -2.3
       }
     },
     {
@@ -737,20 +758,20 @@
       "name": "S&P 500",
       "as_of": null,
       "latest": {
-        "text": "7,301",
-        "num": 7301.0
+        "text": "7,349",
+        "num": 7349.0
       },
       "day_1": {
-        "text": "1.5%",
-        "num": 1.5
+        "text": "0.7%",
+        "num": 0.7
       },
       "week_1": {
-        "text": "3.3%",
-        "num": 3.3
+        "text": "5.2%",
+        "num": 5.2
       },
       "ytd": {
-        "text": "6.7%",
-        "num": 6.7
+        "text": "7.4%",
+        "num": 7.4
       }
     },
     {
@@ -758,20 +779,20 @@
       "name": "Nasdaq Composite",
       "as_of": null,
       "latest": {
-        "text": "24,888",
-        "num": 24888.0
+        "text": "25,017",
+        "num": 25017.0
       },
       "day_1": {
-        "text": "1.9%",
-        "num": 1.9
+        "text": "0.5%",
+        "num": 0.5
       },
       "week_1": {
-        "text": "5.5%",
-        "num": 5.5
+        "text": "7.3%",
+        "num": 7.3
       },
       "ytd": {
-        "text": "7.1%",
-        "num": 7.1
+        "text": "7.6%",
+        "num": 7.6
       }
     },
     {
@@ -779,20 +800,20 @@
       "name": "Russell 2000",
       "as_of": null,
       "latest": {
-        "text": "2,687",
-        "num": 2687.0
+        "text": "2,696",
+        "num": 2696.0
       },
       "day_1": {
-        "text": "0.7%",
-        "num": 0.7
+        "text": "0.3%",
+        "num": 0.3
       },
       "week_1": {
-        "text": "1.5%",
-        "num": 1.5
+        "text": "2.9%",
+        "num": 2.9
       },
       "ytd": {
-        "text": "8.3%",
-        "num": 8.3
+        "text": "8.6%",
+        "num": 8.6
       }
     }
   ],
@@ -801,43 +822,37 @@
       "text": "4.00–4.25%",
       "low": 4.0,
       "high": 4.25,
-      "as_of": "as of Dec 18, 2026"
+      "as_of": "as of Dec 21, 2026"
     },
     "next_meeting": "Jan 27",
     "hike_odds_cme": {
-      "text": "85%",
-      "num": 85.0
+      "text": "83%",
+      "num": 83.0
     },
     "hike_odds_kalshi": {
-      "text": "81%",
-      "num": 81.0
+      "text": "83%",
+      "num": 83.0
     },
-    "year_end_implied_rate": {
-      "text": "4.13%",
-      "num": 4.13
-    },
-    "year_end_modal": "modal 4.13%",
-    "year_end_change_1w": "Δ1w 0.00",
-    "moves_priced_year_end": {
-      "text": "0.00",
-      "num": 0.0
-    },
+    "year_end_implied_rate": null,
+    "year_end_modal": null,
+    "year_end_change_1w": "Δ1w –",
+    "moves_priced_year_end": null,
     "market_table_rows": [
       {
         "group": "Fed (implied)",
         "name": "Next meeting",
         "as_of": null,
         "latest": {
-          "text": "81%",
-          "num": 81.0
+          "text": "83%",
+          "num": 83.0
         },
         "day_1": {
-          "text": "−1",
-          "num": -1.0
+          "text": "0",
+          "num": 0.0
         },
         "week_1": {
-          "text": "+8",
-          "num": 8.0
+          "text": "+5",
+          "num": 5.0
         },
         "ytd": {
           "text": "–",
@@ -846,23 +861,23 @@
       },
       {
         "group": "Fed (implied)",
-        "name": "Year-end",
+        "name": "End-2027",
         "as_of": null,
         "latest": {
-          "text": "4.13%",
-          "num": 4.13
+          "text": "4.64%",
+          "num": 4.64
         },
         "day_1": {
-          "text": "0.00",
-          "num": 0.0
+          "text": "–",
+          "num": null
         },
         "week_1": {
-          "text": "0.00",
-          "num": 0.0
+          "text": "–",
+          "num": null
         },
         "ytd": {
-          "text": "1.08",
-          "num": 1.08
+          "text": "–",
+          "num": null
         }
       }
     ]
@@ -937,14 +952,14 @@
       },
       {
         "name": "Bottom 50% share of wealth (%)",
-        "as_of": "Q2 2026",
+        "as_of": null,
         "latest": {
-          "text": "2.3",
-          "num": 2.3
+          "text": "2.5",
+          "num": 2.5
         },
         "year_ago": {
-          "text": "2.4",
-          "num": 2.4
+          "text": "2.5",
+          "num": 2.5
         }
       },
       {
