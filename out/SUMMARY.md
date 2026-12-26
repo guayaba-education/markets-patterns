@@ -1,6 +1,6 @@
 # Market pattern summary
 
-S&P 500 data as of **2026-12-24**; generated 2026-12-25T02:48:18Z. Numbers only: historical frequencies, never advice. Returns are S&P 500 price returns in percent.
+S&P 500 data as of **2026-12-24**; generated 2026-12-26T01:21:14Z. Numbers only: historical frequencies, never advice. Returns are S&P 500 price returns in percent.
 
 - **T1 Drawdown analogs: past declines that reached today's depth and then held their low** (n=11): The S&P is 5.0% below its record close. This decline reached 11.8% (low 2026-12-15), and the low has held for 7 trading days with a 7.8% bounce. After 11 past declines whose first held low (held 7 days) was 10.0% to 15.3% deep, the 63-day forward return from that day was median +5.0% (mean +4.2%, hit rate 64%, n=11); 82% later closed 1%+ below the held low and 46% went on to a 20%+ decline after it; today's bounce is strongest of 12 (today included). Includes deeper first lows (21 analogs, deepest held low 34% below the record): 63-day median +5.0% (mean +6.7%, hit rate 71%, n=21); 67% later closed 1%+ below their low; 38% had a 20%+ decline after the held low (52% of the episodes reached 20%+, some already past it when matched). Before the bounce is known (from the first close each of 21 past declines reached 11.8%): 63-day median +1.7% (mean +4.0%, hit rate 57%, n=21); 95% later closed 1%+ below that day's close; 52% became 20%+ bears.
   - HINDSIGHT FLAG: 'later_closed_1pct_below_low' and 'became_20pct_after_low' describe what happened after each case date; they are not known on it.
@@ -19,3 +19,7 @@ S&P 500 data as of **2026-12-24**; generated 2026-12-25T02:48:18Z. Numbers only:
 - **T12 Macro snapshot** (n=18): 18 macro series refreshed: 10y-2y +0.17 pp, payrolls 3-month average +47k, unemployment 4, 30y mortgage 7.21, VIX 14.82, HY spread 3.55.
 
 Sources used: sp500: cboe (latest bar 2026-12-24); cboe through 2026-12-24; fred-SP500 through 2026-12-23; cboe matches FRED SP500 within 0.05 on the last 20 common days; vix: cboe (latest bar 2026-12-24); cboe through 2026-12-24; fred-VIXCLS through 2026-12-23
+
+## Stale / warnings
+
+- sp500: sp500 not updated for today
